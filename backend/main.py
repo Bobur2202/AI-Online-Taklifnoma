@@ -3,9 +3,14 @@ import base64
 import contextlib
 import logging
 import os
+import sys
 from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Optional
+
+ROOT_DIR = Path(__file__).resolve().parent.parent
+if str(ROOT_DIR) not in sys.path:
+    sys.path.insert(0, str(ROOT_DIR))
 
 from aiogram.types import Update
 from dotenv import load_dotenv
@@ -35,7 +40,6 @@ logger = logging.getLogger(__name__)
 
 BASE_URL = (os.getenv("BASE_URL") or "http://localhost:8000").rstrip("/")
 IS_VERCEL = bool(os.getenv("VERCEL"))
-ROOT_DIR = Path(__file__).resolve().parent.parent
 FRONTEND_DIR = ROOT_DIR / "frontend"
 
 
