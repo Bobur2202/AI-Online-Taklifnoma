@@ -1,0 +1,22 @@
+# Muhit o'zgaruvchilari (maxfiy tokenlar!)
+.env
+
+# Virtual muhit
+.venv/
+venv/
+env/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# SQLite baza va loglar
+*.db
+*.sqlite
+*.sqlite3
+*.log
+
+# IDE
+.vscode/
+.idea/

@@ -1,0 +1,564 @@
+(() => {
+  const tg = window.Telegram?.WebApp;
+
+  if (tg) {
+    tg.ready();
+    tg.expand();
+  }
+
+  const telegramUserId = tg?.initDataUnsafe?.user?.id || 0;
+
+  const I18N = {
+    "O'zbek": {
+      brandBadge: "💖 AI Taklifnoma Studio",
+      brandTitle: "Yorqin Onlayn Taklifnoma",
+      brandSub: "Har bir taklifnoma — yurakdan chiqqan unutilmas taassurot",
+      step1Title: "Tadbir turi va tilni tanlang",
+      step1Sub: "AI sizning tadbiringizga mos kayfiyat, rang va matn yaratadi.",
+      eventTypeLabel: "Tadbir turi",
+      wedding: "Nikoh to'yi",
+      sunnat: "Sunnat to'yi",
+      birthday: "Tug'ilgan kun",
+      jubilee: "Yubiley",
+      date: "Uchrashuvga taklif",
+      specialPill: "❤️ Maxsus",
+      dateSpecialSub: "Romantik konvert, yurakchalar va o'zgacha \"Ha / Yo'q\" o'yini",
+      languageLabel: "Taklifnoma tili",
+      nextBtn: "Davom etish →",
+      backBtn: "← Orqaga",
+      step2Title: "Tadbir tafsilotlari",
+      step2Sub: "Taklifnomada ko'rinadigan asosiy ma'lumotlarni kiriting.",
+      step2DateTitle: "Uchrashuv tafsilotlari 💌",
+      step2DateSub: "Bu taklifnoma romantik konvert, yurakchalar va o'zgacha interaktiv o'yin bilan yaratiladi.",
+      titleNamesLabel: "Asosiy qahramonlar ismi *",
+      titleNamesPlaceholder: "Masalan: Azizbek & Madina",
+      titleNamesDateLabel: "Kimdan kimga (yoki ismlar) *",
+      titleNamesDatePlaceholder: "Masalan: Azizbekdan Madinaga",
+      datetimeLabel: "Sana va vaqt *",
+      venueNameLabel: "Manzil nomi *",
+      venueNamePlaceholder: "Masalan: Versal To'yxonasi, Toshkent",
+      venueNameDateLabel: "Uchrashuv joyi *",
+      venueNameDatePlaceholder: "Masalan: Sunset Terrace Cafe, Tashkent City",
+      mapUrlLabel: "Yandex / Google Maps havolasi (ixtiyoriy)",
+      photoLabel: "Qahramonlar surati (ixtiyoriy)",
+      uploadTitle: "Surat yuklash",
+      uploadDone: "Surat yuklandi ✅",
+      uploadSub: "Taklifnoma muqovasida chiroyli arka ichida ko'rinadi",
+      clearPhoto: "O'chirish",
+      programLabel: "Tadbir dasturi / Timeline (ixtiyoriy)",
+      fillSample: "✨ Namuna qo'yish",
+      step3Title: "Shablon va uslubni tanlang",
+      step3Sub: "9 ta yorqin va premium shablondan birini tanlang.",
+      extraNoteLabel: "Qo'shimcha tilak yoki izoh (ixtiyoriy)",
+      extraNotePlaceholder: "Masalan: Sizning tashrifingiz biz uchun eng katta baxt!",
+      generateBtn: "💖 Yaratish",
+      loadingTitle: "AI taklifnoma yaratmoqda...",
+      loadingHint: "Muhabbat ranglari, jonli animatsiyalar, teskari sanoq va RSVP formasi tayyorlanmoqda. Bu 10–20 soniya vaqt oladi.",
+      resultTitle: "Taklifnomangiz tayyor!",
+      resultSub: "Quyidagi havolani yuboring — javob kelganda darhol Telegramingizga xabar boradi.",
+      previewBtn: "👁 Ko'rish",
+      shareBtn: "📤 Telegramda ulashish",
+      createAnotherBtn: "➕ Yana yaratish",
+      errNames: "Iltimos, ismlarni kiriting.",
+      errDatetime: "Iltimos, sana va vaqtni tanlang.",
+      errVenue: "Iltimos, manzilni kiriting.",
+      errServer: "Taklifnoma yaratishda xatolik yuz berdi.",
+    },
+    Rus: {
+      brandBadge: "💖 AI Студия Приглашений",
+      brandTitle: "Яркие Онлайн Приглашения",
+      brandSub: "Каждое приглашение — искренние эмоции и стиль",
+      step1Title: "Выберите событие и язык",
+      step1Sub: "ИИ подберёт настроение, цвета и текст под ваше торжество.",
+      eventTypeLabel: "Тип события",
+      wedding: "Свадьба",
+      sunnat: "Суннат-той",
+      birthday: "День рождения",
+      jubilee: "Юбилей",
+      date: "Приглашение на свидание",
+      specialPill: "❤️ Особое",
+      dateSpecialSub: "Романтический конверт, сердечки и интерактив «Да / Нет»",
+      languageLabel: "Язык приглашения",
+      nextBtn: "Далее →",
+      backBtn: "← Назад",
+      step2Title: "Детали события",
+      step2Sub: "Укажите основную информацию для вашего приглашения.",
+      step2DateTitle: "Детали свидания 💌",
+      step2DateSub: "Создадим романтический конверт с сердечками и интерактивом.",
+      titleNamesLabel: "Имена главных героев *",
+      titleNamesPlaceholder: "Например: Азизбек и Мадина",
+      titleNamesDateLabel: "От кого и кому (или имена) *",
+      titleNamesDatePlaceholder: "Например: От Азизбека для Мадины",
+      datetimeLabel: "Дата и время *",
+      venueNameLabel: "Название места *",
+      venueNamePlaceholder: "Например: Банкетный зал Версаль, Ташкент",
+      venueNameDateLabel: "Место встречи *",
+      venueNameDatePlaceholder: "Например: Sunset Terrace Cafe, Tashkent City",
+      mapUrlLabel: "Ссылка на Яндекс / Google Карты (необязательно)",
+      photoLabel: "Фото героев (необязательно)",
+      uploadTitle: "Загрузить фото",
+      uploadDone: "Фото загружено ✅",
+      uploadSub: "Будет красиво отображаться в арке на обложке",
+      clearPhoto: "Удалить",
+      programLabel: "Программа дня / Таймлайн (необязательно)",
+      fillSample: "✨ Вставить пример",
+      step3Title: "Выберите шаблон и стиль",
+      step3Sub: "Выберите один из 9 ярких премиум-шаблонов.",
+      extraNoteLabel: "Дополнительное пожелание (необязательно)",
+      extraNotePlaceholder: "Например: Ваше присутствие — самое большое счастье для нас!",
+      generateBtn: "💖 Создать",
+      loadingTitle: "ИИ создаёт приглашение...",
+      loadingHint: "Готовим дизайн, анимации, таймер обратного отсчёта и форму RSVP. Это займёт 10–20 секунд.",
+      resultTitle: "Ваше приглашение готово!",
+      resultSub: "Отправьте ссылку гостям — ответы сразу придут в ваш Telegram.",
+      previewBtn: "👁 Посмотреть",
+      shareBtn: "📤 Поделиться в Telegram",
+      createAnotherBtn: "➕ Создать ещё",
+      errNames: "Пожалуйста, введите имена.",
+      errDatetime: "Пожалуйста, выберите дату и время.",
+      errVenue: "Пожалуйста, укажите место проведения.",
+      errServer: "Произошла ошибка при создании приглашения.",
+    },
+    Ingliz: {
+      brandBadge: "💖 AI Invitation Studio",
+      brandTitle: "Radiant Online Invitations",
+      brandSub: "Every invitation crafted with warmth and elegance",
+      step1Title: "Choose Event & Language",
+      step1Sub: "AI will tailor the mood, colors, and wording for your occasion.",
+      eventTypeLabel: "Event Type",
+      wedding: "Wedding",
+      sunnat: "Sunnat Celebration",
+      birthday: "Birthday",
+      jubilee: "Jubilee",
+      date: "Romantic Date Invite",
+      specialPill: "❤️ Special",
+      dateSpecialSub: "Love letter reveal, floating hearts & playful Yes/No RSVP",
+      languageLabel: "Invitation Language",
+      nextBtn: "Continue →",
+      backBtn: "← Back",
+      step2Title: "Event Details",
+      step2Sub: "Enter the main details to display on your invitation.",
+      step2DateTitle: "Date Details 💌",
+      step2DateSub: "Includes a romantic envelope reveal, hearts, and playful RSVP.",
+      titleNamesLabel: "Main Names *",
+      titleNamesPlaceholder: "e.g. Azizbek & Madina",
+      titleNamesDateLabel: "From & To (or Names) *",
+      titleNamesDatePlaceholder: "e.g. From Azizbek to Madina",
+      datetimeLabel: "Date & Time *",
+      venueNameLabel: "Venue Name *",
+      venueNamePlaceholder: "e.g. Versailles Banquet Hall, Tashkent",
+      venueNameDateLabel: "Meeting Place *",
+      venueNameDatePlaceholder: "e.g. Sunset Terrace Cafe, Tashkent City",
+      mapUrlLabel: "Yandex / Google Maps Link (optional)",
+      photoLabel: "Hero Photo (optional)",
+      uploadTitle: "Upload Photo",
+      uploadDone: "Photo uploaded ✅",
+      uploadSub: "Displayed inside an elegant arch frame on the cover",
+      clearPhoto: "Remove",
+      programLabel: "Event Program / Timeline (optional)",
+      fillSample: "✨ Insert sample",
+      step3Title: "Choose Template & Style",
+      step3Sub: "Pick one of 9 vibrant premium templates.",
+      extraNoteLabel: "Additional Wish or Note (optional)",
+      extraNotePlaceholder: "e.g. Your presence means the world to us!",
+      generateBtn: "💖 Create",
+      loadingTitle: "AI is crafting your invitation...",
+      loadingHint: "Preparing colors, animations, countdown timer, and RSVP form. Takes 10–20 seconds.",
+      resultTitle: "Your Invitation is Ready!",
+      resultSub: "Share this link — replies will arrive straight to your Telegram.",
+      previewBtn: "👁 Preview",
+      shareBtn: "📤 Share on Telegram",
+      createAnotherBtn: "➕ Create Another",
+      errNames: "Please enter the names.",
+      errDatetime: "Please select date and time.",
+      errVenue: "Please enter the venue name.",
+      errServer: "Failed to create invitation.",
+    },
+  };
+
+  const state = {
+    step: 1,
+    event_type: "Nikoh to'yi",
+    language: "O'zbek",
+    design_style: "Atirgul muhabbati",
+    date_mood: "Qahva va samimiy suhbat",
+    photo_data: null,
+    generatedUrl: "",
+  };
+
+  const formScreen = document.getElementById("formScreen");
+  const loadingScreen = document.getElementById("loadingScreen");
+  const resultScreen = document.getElementById("resultScreen");
+  const stepperDots = document.querySelectorAll(".step-dot");
+  const stepPanels = document.querySelectorAll(".step-panel");
+  const errorBanner = document.getElementById("errorBanner");
+
+  const step2Title = document.getElementById("step2Title");
+  const step2Sub = document.getElementById("step2Sub");
+  const titleNamesLabel = document.getElementById("titleNamesLabel");
+  const titleNamesInput = document.getElementById("titleNames");
+  const venueNameLabel = document.getElementById("venueNameLabel");
+  const venueNameInput = document.getElementById("venueName");
+  const dateExtrasBox = document.getElementById("dateExtrasBox");
+  const datePromiseInput = document.getElementById("datePromise");
+
+  const eventDatetimeInput = document.getElementById("eventDatetime");
+  const mapUrlInput = document.getElementById("mapUrl");
+  const extraNoteInput = document.getElementById("extraNote");
+  const programScheduleInput = document.getElementById("programSchedule");
+  const fillSampleProgramBtn = document.getElementById("fillSampleProgramBtn");
+  const photoInput = document.getElementById("photoInput");
+  const uploadThumb = document.getElementById("uploadThumb");
+  const uploadTitle = document.getElementById("uploadTitle");
+  const clearPhotoBtn = document.getElementById("clearPhotoBtn");
+
+  const resultUrlInput = document.getElementById("resultUrlInput");
+  const copyLinkBtn = document.getElementById("copyLinkBtn");
+  const previewBtn = document.getElementById("previewBtn");
+  const shareBtn = document.getElementById("shareBtn");
+  const createAnotherBtn = document.getElementById("createAnotherBtn");
+
+  // Default sana: bugundan 7 kun keyin soat 19:00
+  const defaultDate = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000);
+  defaultDate.setHours(19, 0, 0, 0);
+  const localIso = new Date(defaultDate.getTime() - defaultDate.getTimezoneOffset() * 60000)
+    .toISOString()
+    .slice(0, 16);
+  eventDatetimeInput.value = localIso;
+
+  function t() {
+    return I18N[state.language] || I18N["O'zbek"];
+  }
+
+  function applyLanguage() {
+    const dict = t();
+    document.getElementById("brandBadge").textContent = dict.brandBadge;
+    document.getElementById("brandTitle").textContent = dict.brandTitle;
+    document.getElementById("brandSub").textContent = dict.brandSub;
+
+    document.getElementById("step1Title").textContent = dict.step1Title;
+    document.getElementById("step1Sub").textContent = dict.step1Sub;
+    document.getElementById("eventTypeLabel").textContent = dict.eventTypeLabel;
+    document.getElementById("languageLabel").textContent = dict.languageLabel;
+    document.getElementById("specialPill").textContent = dict.specialPill;
+    document.getElementById("dateSpecialSub").textContent = dict.dateSpecialSub;
+
+    document.querySelectorAll("#eventTypeGrid [data-key]").forEach((el) => {
+      const key = el.dataset.key;
+      if (dict[key]) el.textContent = dict[key];
+    });
+
+    document.getElementById("toStep2Btn").textContent = dict.nextBtn;
+    document.getElementById("toStep3Btn").textContent = dict.nextBtn;
+    document.getElementById("backToStep1Btn").textContent = dict.backBtn;
+    document.getElementById("backToStep2Btn").textContent = dict.backBtn;
+
+    document.getElementById("datetimeLabel").textContent = dict.datetimeLabel;
+    document.getElementById("mapUrlLabel").textContent = dict.mapUrlLabel;
+    document.getElementById("photoLabel").textContent = dict.photoLabel;
+    uploadTitle.textContent = state.photo_data ? dict.uploadDone : dict.uploadTitle;
+    document.getElementById("uploadSub").textContent = dict.uploadSub;
+    clearPhotoBtn.textContent = dict.clearPhoto;
+    document.getElementById("programLabel").textContent = dict.programLabel;
+    fillSampleProgramBtn.textContent = dict.fillSample;
+
+    document.getElementById("step3Title").textContent = dict.step3Title;
+    document.getElementById("step3Sub").textContent = dict.step3Sub;
+    document.getElementById("extraNoteLabel").textContent = dict.extraNoteLabel;
+    extraNoteInput.placeholder = dict.extraNotePlaceholder;
+    document.getElementById("generateBtn").textContent = dict.generateBtn;
+
+    document.getElementById("loadingTitle").textContent = dict.loadingTitle;
+    document.getElementById("loadingHint").textContent = dict.loadingHint;
+    document.getElementById("resultTitle").textContent = dict.resultTitle;
+    document.getElementById("resultSub").textContent = dict.resultSub;
+    previewBtn.textContent = dict.previewBtn;
+    shareBtn.textContent = dict.shareBtn;
+    createAnotherBtn.textContent = dict.createAnotherBtn;
+
+    updateStep2ForEventType();
+  }
+
+  function updateStep2ForEventType() {
+    const dict = t();
+    const isDateInvite = state.event_type === "Uchrashuvga taklif";
+
+    dateExtrasBox.classList.toggle("hidden", !isDateInvite);
+
+    if (isDateInvite) {
+      step2Title.textContent = dict.step2DateTitle;
+      step2Sub.textContent = dict.step2DateSub;
+      titleNamesLabel.textContent = dict.titleNamesDateLabel;
+      titleNamesInput.placeholder = dict.titleNamesDatePlaceholder;
+      venueNameLabel.textContent = dict.venueNameDateLabel;
+      venueNameInput.placeholder = dict.venueNameDatePlaceholder;
+    } else {
+      step2Title.textContent = dict.step2Title;
+      step2Sub.textContent = dict.step2Sub;
+      titleNamesLabel.textContent = dict.titleNamesLabel;
+      titleNamesInput.placeholder = dict.titleNamesPlaceholder;
+      venueNameLabel.textContent = dict.venueNameLabel;
+      venueNameInput.placeholder = dict.venueNamePlaceholder;
+    }
+  }
+
+  function showStep(stepNum) {
+    state.step = stepNum;
+    if (stepNum === 2) {
+      updateStep2ForEventType();
+    }
+
+    stepPanels.forEach((panel) => {
+      panel.classList.toggle("active", Number(panel.dataset.step) === stepNum);
+    });
+
+    stepperDots.forEach((dot) => {
+      const dotStep = Number(dot.dataset.step);
+      dot.classList.toggle("active", dotStep === stepNum);
+      dot.classList.toggle("done", dotStep < stepNum);
+    });
+
+    hideError();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function showError(msg) {
+    errorBanner.textContent = msg;
+    errorBanner.classList.remove("hidden");
+  }
+
+  function hideError() {
+    errorBanner.textContent = "";
+    errorBanner.classList.add("hidden");
+  }
+
+  function notifyUser(message) {
+    if (tg?.showAlert) {
+      tg.showAlert(message);
+    } else {
+      alert(message);
+    }
+  }
+
+  function bindSelectionGroup(containerId, selector, stateKey, onChange) {
+    const container = document.getElementById(containerId);
+    if (!container) return;
+
+    container.addEventListener("click", (e) => {
+      const target = e.target.closest(selector);
+      if (!target) return;
+
+      container.querySelectorAll(selector).forEach((el) => el.classList.remove("selected"));
+      target.classList.add("selected");
+      state[stateKey] = target.dataset.value;
+
+      if (onChange) onChange(state[stateKey]);
+
+      if (tg?.HapticFeedback) {
+        tg.HapticFeedback.selectionChanged();
+      }
+    });
+  }
+
+  bindSelectionGroup("eventTypeGrid", ".choice-card", "event_type");
+  bindSelectionGroup("languageGroup", ".pill-btn", "language", () => applyLanguage());
+  bindSelectionGroup("designStyleList", ".style-card", "design_style");
+  bindSelectionGroup("dateMoodGrid", ".mood-btn", "date_mood");
+
+  document.getElementById("toStep2Btn").addEventListener("click", () => showStep(2));
+  document.getElementById("backToStep1Btn").addEventListener("click", () => showStep(1));
+
+  document.getElementById("toStep3Btn").addEventListener("click", () => {
+    const dict = t();
+    if (!titleNamesInput.value.trim()) {
+      notifyUser(dict.errNames);
+      titleNamesInput.focus();
+      return;
+    }
+    if (!eventDatetimeInput.value) {
+      notifyUser(dict.errDatetime);
+      eventDatetimeInput.focus();
+      return;
+    }
+    if (!venueNameInput.value.trim()) {
+      notifyUser(dict.errVenue);
+      venueNameInput.focus();
+      return;
+    }
+    showStep(3);
+  });
+
+  document.getElementById("backToStep2Btn").addEventListener("click", () => showStep(2));
+
+  photoInput.addEventListener("change", (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      const img = new Image();
+      img.onload = () => {
+        const maxSide = 800;
+        let { width, height } = img;
+        if (width > maxSide || height > maxSide) {
+          if (width > height) {
+            height = Math.round((height * maxSide) / width);
+            width = maxSide;
+          } else {
+            width = Math.round((width * maxSide) / height);
+            height = maxSide;
+          }
+        }
+        const canvas = document.createElement("canvas");
+        canvas.width = width;
+        canvas.height = height;
+        const ctx = canvas.getContext("2d");
+        ctx.drawImage(img, 0, 0, width, height);
+
+        const dataUrl = canvas.toDataURL("image/jpeg", 0.82);
+        state.photo_data = dataUrl;
+        uploadThumb.innerHTML = `<img src="${dataUrl}" alt="Preview" />`;
+        uploadTitle.textContent = t().uploadDone;
+        clearPhotoBtn.classList.remove("hidden");
+      };
+      img.src = ev.target.result;
+    };
+    reader.readAsDataURL(file);
+  });
+
+  clearPhotoBtn.addEventListener("click", (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    state.photo_data = null;
+    photoInput.value = "";
+    uploadThumb.innerHTML = "🖼️";
+    uploadTitle.textContent = t().uploadTitle;
+    clearPhotoBtn.classList.add("hidden");
+  });
+
+  fillSampleProgramBtn.addEventListener("click", () => {
+    if (state.event_type === "Uchrashuvga taklif") {
+      programScheduleInput.value =
+        "18:30 - Uchrashuv va birinchi tabassum\n19:00 - Issiq qahva va samimiy suhbat\n20:30 - Tungi shahar bo'ylab sayr";
+    } else if (state.event_type === "Tug'ilgan kun" || state.event_type === "Yubiley") {
+      programScheduleInput.value =
+        "18:00 - Mehmonlarni kutib olish\n19:00 - Bayram dasturxoni va tabriklar\n20:30 - Tort kesish va raqslar";
+    } else {
+      programScheduleInput.value =
+        "17:30 - Mehmonlarni kutib olish\n18:00 - Kelin-kuyovning kirib kelishi\n19:00 - Bayram dasturxoni\n21:00 - Raqs va tabriklar";
+    }
+  });
+
+  document.getElementById("inviteForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    hideError();
+
+    let combinedNote = extraNoteInput.value.trim();
+    if (state.event_type === "Uchrashuvga taklif") {
+      const dateDetails = [`Uchrashuv kayfiyati: ${state.date_mood}`];
+      if (datePromiseInput.value.trim()) {
+        dateDetails.push(`Maxsus izoh/dress-kod: ${datePromiseInput.value.trim()}`);
+      }
+      if (combinedNote) {
+        dateDetails.push(`Shaxsiy tilak: ${combinedNote}`);
+      }
+      combinedNote = dateDetails.join(" | ");
+    }
+
+    const payload = {
+      telegram_id: telegramUserId,
+      event_type: state.event_type,
+      language: state.language,
+      title_names: titleNamesInput.value.trim(),
+      event_datetime: eventDatetimeInput.value,
+      venue_name: venueNameInput.value.trim(),
+      map_url: mapUrlInput.value.trim() || null,
+      design_style: state.design_style,
+      extra_note: combinedNote || null,
+      program_schedule: programScheduleInput.value.trim() || null,
+      photo_data: state.photo_data || null,
+    };
+
+    formScreen.classList.add("hidden");
+    loadingScreen.classList.remove("hidden");
+
+    try {
+      const response = await fetch("/api/generate", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(payload),
+      });
+
+      const data = await response.json().catch(() => ({}));
+
+      if (!response.ok) {
+        throw new Error(data.detail || t().errServer);
+      }
+
+      state.generatedUrl = data.url;
+      resultUrlInput.value = data.url;
+
+      loadingScreen.classList.add("hidden");
+      resultScreen.classList.remove("hidden");
+
+      if (tg?.HapticFeedback) {
+        tg.HapticFeedback.notificationOccurred("success");
+      }
+    } catch (err) {
+      loadingScreen.classList.add("hidden");
+      formScreen.classList.remove("hidden");
+      showError(err.message || t().errServer);
+
+      if (tg?.HapticFeedback) {
+        tg.HapticFeedback.notificationOccurred("error");
+      }
+    }
+  });
+
+  copyLinkBtn.addEventListener("click", async () => {
+    if (!state.generatedUrl) return;
+    try {
+      await navigator.clipboard.writeText(state.generatedUrl);
+      copyLinkBtn.textContent = "✅";
+      setTimeout(() => {
+        copyLinkBtn.textContent = "📋";
+      }, 1600);
+    } catch {
+      resultUrlInput.select();
+      document.execCommand("copy");
+    }
+  });
+
+  previewBtn.addEventListener("click", () => {
+    if (!state.generatedUrl) return;
+    if (tg?.openLink) {
+      tg.openLink(state.generatedUrl);
+    } else {
+      window.open(state.generatedUrl, "_blank", "noopener,noreferrer");
+    }
+  });
+
+  shareBtn.addEventListener("click", () => {
+    if (!state.generatedUrl) return;
+    const shareText =
+      state.event_type === "Uchrashuvga taklif"
+        ? `💌 ${titleNamesInput.value.trim()} — ${state.language === "Rus" ? "приглашение на свидание!" : state.language === "Ingliz" ? "romantic date invitation!" : "sizga maxsus uchrashuv taklifnomasi!"}`
+        : `✨ ${titleNamesInput.value.trim()} — ${state.event_type}`;
+    const shareUrl = `https://t.me/share/url?url=${encodeURIComponent(state.generatedUrl)}&text=${encodeURIComponent(shareText)}`;
+    if (tg?.openTelegramLink) {
+      tg.openTelegramLink(shareUrl);
+    } else {
+      window.open(shareUrl, "_blank", "noopener,noreferrer");
+    }
+  });
+
+  createAnotherBtn.addEventListener("click", () => {
+    resultScreen.classList.add("hidden");
+    formScreen.classList.remove("hidden");
+    showStep(1);
+  });
+
+  applyLanguage();
+})();

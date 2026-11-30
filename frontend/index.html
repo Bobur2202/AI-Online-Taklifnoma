@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>AI Taklifnoma — Muhabbat va Bayramlar</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Header & Progress -->
+    <header class="app-header">
+      <div class="brand">
+        <span class="brand-badge" id="brandBadge">💖 AI Taklifnoma Studio</span>
+        <h1 id="brandTitle">Yorqin Onlayn Taklifnoma</h1>
+        <p class="brand-sub" id="brandSub">Har bir taklifnoma — yurakdan chiqqan unutilmas taassurot</p>
+      </div>
+      <div class="stepper" id="stepper">
+        <div class="step-dot active" data-step="1">1</div>
+        <div class="step-line"></div>
+        <div class="step-dot" data-step="2">2</div>
+        <div class="step-line"></div>
+        <div class="step-dot" data-step="3">3</div>
+      </div>
+    </header>
+
+    <!-- Main Form -->
+    <main class="main-content" id="formScreen">
+      <form id="inviteForm" novalidate>
+        <!-- STEP 1: Tadbir turi va Til -->
+        <section class="step-panel active" data-step="1">
+          <div class="step-title">
+            <h2 id="step1Title">Tadbir turi va tilni tanlang</h2>
+            <p id="step1Sub">AI sizning tadbiringizga mos kayfiyat, rang va matn yaratadi.</p>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" id="eventTypeLabel">Tadbir turi</label>
+            <div class="choice-grid" id="eventTypeGrid">
+              <button type="button" class="choice-card selected" data-value="Nikoh to'yi">
+                <span class="choice-icon">💍</span>
+                <span class="choice-text" data-key="wedding">Nikoh to'yi</span>
+              </button>
+              <button type="button" class="choice-card" data-value="Sunnat to'yi">
+                <span class="choice-icon">👑</span>
+                <span class="choice-text" data-key="sunnat">Sunnat to'yi</span>
+              </button>
+              <button type="button" class="choice-card" data-value="Tug'ilgan kun">
+                <span class="choice-icon">🎂</span>
+                <span class="choice-text" data-key="birthday">Tug'ilgan kun</span>
+              </button>
+              <button type="button" class="choice-card" data-value="Yubiley">
+                <span class="choice-icon">🥂</span>
+                <span class="choice-text" data-key="jubilee">Yubiley</span>
+              </button>
+
+              <!-- O'zgacha Uchrashuvga taklif kartochkasi -->
+              <button type="button" class="choice-card date-special" data-value="Uchrashuvga taklif">
+                <span class="special-pill" id="specialPill">❤️ Maxsus</span>
+                <span class="choice-icon">💌</span>
+                <div>
+                  <span class="choice-text" data-key="date">Uchrashuvga taklif</span>
+                  <div class="choice-sub" id="dateSpecialSub">Romantik konvert, yurakchalar va o'zgacha "Ha / Yo'q" o'yini</div>
+                </div>
+              </button>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" id="languageLabel">Taklifnoma tili</label>
+            <div class="pill-group" id="languageGroup">
+              <button type="button" class="pill-btn selected" data-value="O'zbek">🇺🇿 O'zbek</button>
+              <button type="button" class="pill-btn" data-value="Rus">🇷🇺 Rus</button>
+              <button type="button" class="pill-btn" data-value="Ingliz">🇬🇧 Ingliz</button>
+            </div>
+          </div>
+
+          <div class="step-actions">
+            <button type="button" class="btn btn-primary btn-full" id="toStep2Btn">
+              Davom etish →
+            </button>
+          </div>
+        </section>
+
+        <!-- STEP 2: Qahramonlar, Sana, Manzil -->
+        <section class="step-panel" data-step="2">
+          <div class="step-title">
+            <h2 id="step2Title">Tadbir tafsilotlari</h2>
+            <p id="step2Sub">Taklifnomada ko'rinadigan asosiy ma'lumotlarni kiriting.</p>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" id="titleNamesLabel" for="titleNames">Asosiy qahramonlar ismi *</label>
+            <input
+              type="text"
+              id="titleNames"
+              class="input-control"
+              placeholder="Masalan: Azizbek &amp; Madina"
+              maxlength="120"
+              required
+            />
+          </div>
+
+          <!-- Faqat "Uchrashuvga taklif" tanlanganda ko'rinadigan maxsus blok -->
+          <div class="date-extras-box hidden" id="dateExtrasBox">
+            <div class="date-extras-header">💘 Uchrashuv muhiti (o'zgacha tajriba)</div>
+            <div class="mood-grid" id="dateMoodGrid">
+              <button type="button" class="mood-btn selected" data-value="Qahva va samimiy suhbat">
+                ☕ Qahva va suhbat
+              </button>
+              <button type="button" class="mood-btn" data-value="Romantik kechki ovqat">
+                🍽 Kechki ovqat
+              </button>
+              <button type="button" class="mood-btn" data-value="Kino va kechki sayr">
+                🎬 Kino va sayr
+              </button>
+              <button type="button" class="mood-btn" data-value="Kutilmagan syurpriz">
+                🌹 Syurpriz uchrashuv
+              </button>
+            </div>
+            <input
+              type="text"
+              id="datePromise"
+              class="input-control"
+              placeholder="Shirin izoh yoki dress-kod (masalan: Tabassum bilan keling ✨)"
+              maxlength="140"
+            />
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" id="datetimeLabel" for="eventDatetime">Sana va vaqt *</label>
+            <input
+              type="datetime-local"
+              id="eventDatetime"
+              class="input-control"
+              required
+            />
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" id="venueNameLabel" for="venueName">Manzil nomi *</label>
+            <input
+              type="text"
+              id="venueName"
+              class="input-control"
+              placeholder="Masalan: Versal To'yxonasi, Toshkent"
+              maxlength="180"
+              required
+            />
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" id="mapUrlLabel" for="mapUrl">Yandex / Google Maps havolasi (ixtiyoriy)</label>
+            <input
+              type="url"
+              id="mapUrl"
+              class="input-control"
+              placeholder="https://maps.google.com/?q=..."
+            />
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" id="photoLabel">Qahramonlar surati (ixtiyoriy)</label>
+            <label class="upload-box" for="photoInput">
+              <div class="upload-thumb" id="uploadThumb">🖼️</div>
+              <div class="upload-text">
+                <strong id="uploadTitle">Surat yuklash</strong>
+                <span id="uploadSub">Taklifnoma muqovasida chiroyli arka ichida ko'rinadi</span>
+              </div>
+              <button type="button" class="clear-photo-btn hidden" id="clearPhotoBtn">O'chirish</button>
+              <input type="file" id="photoInput" accept="image/*" hidden />
+            </label>
+          </div>
+
+          <div class="field-group">
+            <div class="label-row">
+              <label class="field-label" id="programLabel" for="programSchedule">Tadbir dasturi / Timeline (ixtiyoriy)</label>
+              <button type="button" class="mini-action-btn" id="fillSampleProgramBtn">✨ Namuna qo'yish</button>
+            </div>
+            <textarea
+              id="programSchedule"
+              class="input-control textarea-control"
+              rows="3"
+              maxlength="800"
+              placeholder="18:00 - Mehmonlarni kutib olish&#10;19:00 - Asosiy dasturxon&#10;21:00 - Raqs va tabriklar"
+            ></textarea>
+          </div>
+
+          <div class="step-actions two-cols">
+            <button type="button" class="btn btn-secondary" id="backToStep1Btn">← Orqaga</button>
+            <button type="button" class="btn btn-primary" id="toStep3Btn">Davom etish →</button>
+          </div>
+        </section>
+
+        <!-- STEP 3: Dizayn uslubi (9 ta shablon) va Izoh -->
+        <section class="step-panel" data-step="3">
+          <div class="step-title">
+            <h2 id="step3Title">Shablon va uslubni tanlang</h2>
+            <p id="step3Sub">9 ta yorqin va premium shablondan birini tanlang.</p>
+          </div>
+
+          <div class="style-list" id="designStyleList">
+            <button type="button" class="style-card selected" data-value="Atirgul muhabbati">
+              <div class="style-preview swatch-rose">
+                <span class="preview-badge">💖 Top</span>
+                <div class="preview-arch">🌹</div>
+                <div class="preview-lines"></div>
+              </div>
+              <div class="style-info">
+                <strong>Atirgul muhabbati</strong>
+                <span>Yorqin pushti-qizil va iliq sevgi nuri</span>
+              </div>
+              <span class="style-check">✓</span>
+            </button>
+
+            <button type="button" class="style-card" data-value="Shampan va Marjon">
+              <div class="style-preview swatch-coral">
+                <span class="preview-badge">✨ Yangi</span>
+                <div class="preview-arch">🥂</div>
+                <div class="preview-lines"></div>
+              </div>
+              <div class="style-info">
+                <strong>Shampan va Marjon</strong>
+                <span>Quyoshli marjon va shampan tillasi</span>
+              </div>
+              <span class="style-check">✓</span>
+            </button>
+
+            <button type="button" class="style-card" data-value="Tungi romantika">
+              <div class="style-preview swatch-romance-night">
+                <span class="preview-badge">🌙 VIP</span>
+                <div class="preview-arch">✨</div>
+                <div class="preview-lines"></div>
+              </div>
+              <div class="style-info">
+                <strong>Tungi romantika</strong>
+                <span>Olcha-bordo fon va yulduzli osmon</span>
+              </div>
+              <span class="style-check">✓</span>
+            </button>
+
+            <button type="button" class="style-card" data-value="Bahoriy bog'">
+              <div class="style-preview swatch-spring">
+                <span class="preview-badge">🌸 Yangi</span>
+                <div class="preview-arch">🌷</div>
+                <div class="preview-lines"></div>
+              </div>
+              <div class="style-info">
+                <strong>Bahoriy bog'</strong>
+                <span>Sakura pushtisi va lavanda nafisligi</span>
+              </div>
+              <span class="style-check">✓</span>
+            </button>
+
+            <button type="button" class="style-card" data-value="Oltin klassika">
+              <div class="style-preview swatch-gold">
+                <span class="preview-badge">👑 Klassik</span>
+                <div class="preview-arch">💍</div>
+                <div class="preview-lines"></div>
+              </div>
+              <div class="style-info">
+                <strong>Oltin klassika</strong>
+                <span>Shampan tillasi va fil suyagi</span>
+              </div>
+              <span class="style-check">✓</span>
+            </button>
+
+            <button type="button" class="style-card" data-value="Zamonaviy milliy">
+              <div class="style-preview swatch-national">
+                <span class="preview-badge">🇺🇿 Milliy</span>
+                <div class="preview-arch">🕌</div>
+                <div class="preview-lines"></div>
+              </div>
+              <div class="style-info">
+                <strong>Zamonaviy milliy</strong>
+                <span>Sharqona naqshlar va zumrad-tilla</span>
+              </div>
+              <span class="style-check">✓</span>
+            </button>
+
+            <button type="button" class="style-card" data-value="Minimalist oq">
+              <div class="style-preview swatch-minimal">
+                <span class="preview-badge">🤍 Toza</span>
+                <div class="preview-arch">🕊️</div>
+                <div class="preview-lines"></div>
+              </div>
+              <div class="style-info">
+                <strong>Minimalist oq</strong>
+                <span>Sof oq fon va jurnal uslubi</span>
+              </div>
+              <span class="style-check">✓</span>
+            </button>
+
+            <button type="button" class="style-card" data-value="Zumrad hashamat">
+              <div class="style-preview swatch-emerald">
+                <span class="preview-badge">💎 Premium</span>
+                <div class="preview-arch">🌿</div>
+                <div class="preview-lines"></div>
+              </div>
+              <div class="style-info">
+                <strong>Zumrad hashamat</strong>
+                <span>To'q zumrad va zarhal bezaklar</span>
+              </div>
+              <span class="style-check">✓</span>
+            </button>
+
+            <button type="button" class="style-card" data-value="Tungi VIP">
+              <div class="style-preview swatch-vip">
+                <span class="preview-badge">🖤 VIP</span>
+                <div class="preview-arch">🥂</div>
+                <div class="preview-lines"></div>
+              </div>
+              <div class="style-info">
+                <strong>Tungi VIP</strong>
+                <span>Qora olmos va pushti-oltin</span>
+              </div>
+              <span class="style-check">✓</span>
+            </button>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" id="extraNoteLabel" for="extraNote">Qo'shimcha tilak yoki izoh (ixtiyoriy)</label>
+            <textarea
+              id="extraNote"
+              class="input-control textarea-control"
+              rows="3"
+              maxlength="600"
+              placeholder="Masalan: Sizning tashrifingiz biz uchun eng katta baxt!"
+            ></textarea>
+          </div>
+
+          <div id="errorBanner" class="error-banner hidden"></div>
+
+          <div class="step-actions two-cols">
+            <button type="button" class="btn btn-secondary" id="backToStep2Btn">← Orqaga</button>
+            <button type="submit" class="btn btn-primary" id="generateBtn">
+              💖 Yaratish
+            </button>
+          </div>
+        </section>
+      </form>
+    </main>
+
+    <!-- Loading Screen -->
+    <section class="state-screen hidden" id="loadingScreen">
+      <div class="loader-orb">
+        <div class="orb-ring"></div>
+        <div class="orb-core">💖</div>
+      </div>
+      <h2 id="loadingTitle">AI taklifnoma yaratmoqda...</h2>
+      <p id="loadingHint">Muhabbat ranglari, jonli animatsiyalar, teskari sanoq va RSVP formasi tayyorlanmoqda. Bu 10–20 soniya vaqt oladi.</p>
+    </section>
+
+    <!-- Result Screen -->
+    <section class="state-screen hidden" id="resultScreen">
+      <div class="success-badge">💌</div>
+      <h2 id="resultTitle">Taklifnomangiz tayyor!</h2>
+      <p id="resultSub">Quyidagi havolani yuboring — javob kelganda darhol Telegramingizga xabar boradi.</p>
+
+      <div class="link-box">
+        <input type="text" id="resultUrlInput" readonly />
+        <button type="button" class="copy-btn" id="copyLinkBtn" title="Nusxa olish">📋</button>
+      </div>
+
+      <div class="result-actions">
+        <button type="button" class="btn btn-primary btn-full" id="previewBtn">
+          👁 Ko'rish
+        </button>
+        <button type="button" class="btn btn-accent btn-full" id="shareBtn">
+          📤 Telegramda ulashish
+        </button>
+        <button type="button" class="btn btn-secondary btn-full" id="createAnotherBtn">
+          ➕ Yana yaratish
+        </button>
+      </div>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
