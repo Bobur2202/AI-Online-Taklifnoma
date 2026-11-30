@@ -7,6 +7,7 @@ from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Optional
 
+from aiogram.types import Update
 from dotenv import load_dotenv
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
@@ -33,6 +34,7 @@ logging.basicConfig(
 logger = logging.getLogger(__name__)
 
 BASE_URL = (os.getenv("BASE_URL") or "http://localhost:8000").rstrip("/")
+IS_VERCEL = bool(os.getenv("VERCEL"))
 ROOT_DIR = Path(__file__).resolve().parent.parent
 FRONTEND_DIR = ROOT_DIR / "frontend"
 
@@ -71,13 +73,16 @@ async def lifespan(app: FastAPI):
 
     bot, dp = create_bot_and_dispatcher()
     app.state.bot = bot
+    app.state.dp = dp
     polling_task: Optional[asyncio.Task] = None
 
-    if bot is not None:
+    if bot is not None and not IS_VERCEL:
         logger.info("Telegram bot polling rejimida ishga tushirilmoqda...")
         polling_task = asyncio.create_task(
             dp.start_polling(bot, handle_signals=False)
         )
+    elif IS_VERCEL:
+        logger.info("Vercel serverless rejimi: Telegram bot webhook orqali ishlaydi.")
     else:
         logger.warning("Telegram bot ishga tushirilmadi (BOT_TOKEN tekshiring).")
 
@@ -124,7 +129,36 @@ async def root():
 
 @app.get("/health")
 async def health_check():
-    return {"status": "ok"}
+    return {"status": "ok", "vercel": IS_VERCEL}
+
+
+@app.post("/api/webhook")
+async def telegram_webhook(request: Request):
+    """Vercel serverless muhitida Telegram yangilanishlarini webhook orqali qabul qiladi."""
+    bot = getattr(request.app.state, "bot", None)
+    dp = getattr(request.app.state, "dp", None)
+    if bot is None or dp is None:
+        raise HTTPException(status_code=503, detail="Bot sozlanmagan (BOT_TOKEN tekshiring)")
+
+    data = await request.json()
+    update = Update.model_validate(data, context={"bot": bot})
+    await dp.feed_update(bot, update)
+    return {"ok": True}
+
+
+@app.get("/api/setup-webhook")
+async def setup_webhook(request: Request):
+    """Telegram bot uchun webhook manzilini bir marta bosishda o'rnatadi."""
+    bot = getattr(request.app.state, "bot", None)
+    if bot is None:
+        raise HTTPException(status_code=503, detail="Bot sozlanmagan (BOT_TOKEN tekshiring)")
+
+    scheme = request.headers.get("x-forwarded-proto", request.url.scheme)
+    host = request.headers.get("host")
+    base = f"{scheme}://{host}" if host else BASE_URL
+    webhook_url = f"{base}/api/webhook"
+    await bot.set_webhook(webhook_url)
+    return {"ok": True, "webhook_url": webhook_url}
 
 
 @app.post("/api/generate", response_model=GenerateResponse)

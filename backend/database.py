@@ -9,7 +9,8 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-DATABASE_PATH = os.getenv("DATABASE_PATH") or "taklifnoma.db"
+_default_db = "/tmp/taklifnoma.db" if os.getenv("VERCEL") else "taklifnoma.db"
+DATABASE_PATH = os.getenv("DATABASE_PATH") or _default_db
 
 
 def generate_unique_slug(length: int = 8) -> str:
