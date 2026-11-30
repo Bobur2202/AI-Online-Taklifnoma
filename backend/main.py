@@ -38,9 +38,32 @@ logging.basicConfig(
 )
 logger = logging.getLogger(__name__)
 
-BASE_URL = (os.getenv("BASE_URL") or "http://localhost:8000").rstrip("/")
+_vercel_url = os.getenv("VERCEL_URL")
+_default_base = f"https://{_vercel_url}" if _vercel_url else "http://localhost:8000"
+BASE_URL = (os.getenv("BASE_URL") or _default_base).rstrip("/")
 IS_VERCEL = bool(os.getenv("VERCEL"))
 FRONTEND_DIR = ROOT_DIR / "frontend"
+
+_db_initialized = False
+
+
+async def ensure_db_initialized() -> None:
+    """Serverless muhitda lifespan chaqirilmasa ham baza tayyor bo'lishini kafolatlaydi."""
+    global _db_initialized
+    if not _db_initialized:
+        await init_db()
+        _db_initialized = True
+
+
+def get_bot_and_dp(fastapi_app: FastAPI):
+    """Bot va Dispatcher obyektlarini xavfsiz oladi (lazy fallback bilan)."""
+    bot = getattr(fastapi_app.state, "bot", None)
+    dp = getattr(fastapi_app.state, "dp", None)
+    if bot is None or dp is None:
+        bot, dp = create_bot_and_dispatcher()
+        fastapi_app.state.bot = bot
+        fastapi_app.state.dp = dp
+    return bot, dp
 
 
 class GenerateRequest(BaseModel):
@@ -139,8 +162,8 @@ async def health_check():
 @app.post("/api/webhook")
 async def telegram_webhook(request: Request):
     """Vercel serverless muhitida Telegram yangilanishlarini webhook orqali qabul qiladi."""
-    bot = getattr(request.app.state, "bot", None)
-    dp = getattr(request.app.state, "dp", None)
+    await ensure_db_initialized()
+    bot, dp = get_bot_and_dp(request.app)
     if bot is None or dp is None:
         raise HTTPException(status_code=503, detail="Bot sozlanmagan (BOT_TOKEN tekshiring)")
 
@@ -153,7 +176,7 @@ async def telegram_webhook(request: Request):
 @app.get("/api/setup-webhook")
 async def setup_webhook(request: Request):
     """Telegram bot uchun webhook manzilini bir marta bosishda o'rnatadi."""
-    bot = getattr(request.app.state, "bot", None)
+    bot, _ = get_bot_and_dp(request.app)
     if bot is None:
         raise HTTPException(status_code=503, detail="Bot sozlanmagan (BOT_TOKEN tekshiring)")
 
@@ -168,6 +191,7 @@ async def setup_webhook(request: Request):
 @app.post("/api/generate", response_model=GenerateResponse)
 async def api_generate_invitation(payload: GenerateRequest, request: Request):
     """Mini App'dan ma'lumotlarni qabul qilib, AI orqali HTML taklifnoma yaratadi."""
+    await ensure_db_initialized()
     invite_id = generate_unique_slug(8)
 
     has_photo = bool(payload.photo_data and payload.photo_data.startswith("data:image/"))
@@ -230,6 +254,7 @@ async def api_generate_invitation(payload: GenerateRequest, request: Request):
 @app.get("/invite/{invite_id}", response_class=HTMLResponse)
 async def view_invitation(invite_id: str):
     """Taklifnomaning HTML kodini brauzerga qaytaradi."""
+    await ensure_db_initialized()
     try:
         invitation = await get_invitation(invite_id)
     except Exception as exc:
@@ -292,6 +317,7 @@ async def view_invitation_photo(invite_id: str):
 @app.post("/api/rsvp/{invite_id}")
 async def submit_rsvp(invite_id: str, payload: RSVPRequest, request: Request):
     """Mehmonning RSVP javobini saqlaydi va taklifnoma egasiga Telegram orqali xabar yuboradi."""
+    await ensure_db_initialized()
     try:
         invitation = await get_invitation(invite_id)
     except Exception as exc:
@@ -317,7 +343,7 @@ async def submit_rsvp(invite_id: str, payload: RSVPRequest, request: Request):
 
     owner_id = invitation.get("owner_telegram_id", 0)
     if owner_id and owner_id > 0:
-        bot = getattr(request.app.state, "bot", None)
+        bot, _ = get_bot_and_dp(request.app)
         await notify_owner_rsvp(
             bot=bot,
             owner_telegram_id=owner_id,

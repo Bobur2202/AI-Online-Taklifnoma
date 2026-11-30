@@ -2,6 +2,7 @@ import asyncio
 import logging
 import os
 import re
+import time
 from typing import Optional
 
 from dotenv import load_dotenv
@@ -143,25 +144,44 @@ def clean_html_response(raw_text: str) -> str:
 
 
 def _call_gemini_sync(user_prompt: str) -> str:
-    """Gemini API ga sinxron so'rov yuboradi (to_thread ichida chaqiriladi)."""
+    """Gemini API ga sinxron so'rov yuboradi (vaqtinchalik 503/429 da qayta urinadi)."""
     if not GEMINI_API_KEY:
         raise RuntimeError("GEMINI_API_KEY muhit o'zgaruvchisi topilmadi (.env faylni tekshiring).")
 
     client = genai.Client(api_key=GEMINI_API_KEY)
-    response = client.models.generate_content(
-        model=MODEL_NAME,
-        contents=user_prompt,
-        config=types.GenerateContentConfig(
-            system_instruction=SYSTEM_PROMPT,
-            temperature=0.75,
-            max_output_tokens=8192,
-        ),
-    )
+    models_to_try = [MODEL_NAME]
+    if MODEL_NAME != "gemini-2.5-flash":
+        models_to_try.append("gemini-2.5-flash")
 
-    if not response or not response.text:
-        raise RuntimeError("Gemini API bo'sh javob qaytardi.")
+    last_error: Optional[Exception] = None
+    for model_name in models_to_try:
+        for attempt in range(2):
+            try:
+                response = client.models.generate_content(
+                    model=model_name,
+                    contents=user_prompt,
+                    config=types.GenerateContentConfig(
+                        system_instruction=SYSTEM_PROMPT,
+                        temperature=0.75,
+                        max_output_tokens=8192,
+                    ),
+                )
+                if response and response.text:
+                    return response.text
+                last_error = RuntimeError("Gemini API bo'sh javob qaytardi.")
+            except Exception as exc:
+                last_error = exc
+                err_str = str(exc)
+                # 503/429 bo'lsa 1.5 soniya kutib qayta urinamiz
+                if ("503" in err_str or "429" in err_str or "UNAVAILABLE" in err_str) and attempt == 0:
+                    time.sleep(1.5)
+                    continue
+                # 404 NOT_FOUND bo'lsa keyingi modelga o'tamiz
+                if "404" in err_str or "NOT_FOUND" in err_str:
+                    break
+                raise
 
-    return response.text
+    raise RuntimeError(f"Gemini API javob bermadi: {last_error}")
 
 
 async def generate_invitation_html(

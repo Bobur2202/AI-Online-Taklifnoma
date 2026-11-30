@@ -23,7 +23,9 @@ load_dotenv()
 logger = logging.getLogger(__name__)
 
 BOT_TOKEN = os.getenv("BOT_TOKEN") or ""
-BASE_URL = (os.getenv("BASE_URL") or "http://localhost:8000").rstrip("/")
+_vercel_url = os.getenv("VERCEL_URL")
+_default_base = f"https://{_vercel_url}" if _vercel_url else "http://localhost:8000"
+BASE_URL = (os.getenv("BASE_URL") or _default_base).rstrip("/")
 
 router = Router()
 

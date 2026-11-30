@@ -46,7 +46,27 @@
       uploadSub: "Taklifnoma muqovasida chiroyli arka ichida ko'rinadi",
       clearPhoto: "O'chirish",
       programLabel: "Tadbir dasturi / Timeline (ixtiyoriy)",
+      programPlaceholder: "18:00 - Mehmonlarni kutib olish\n19:00 - Asosiy dasturxon\n21:00 - Raqs va tabriklar",
       fillSample: "✨ Namuna qo'yish",
+      dateMoodHeader: "💘 Uchrashuv muhiti (o'zgacha tajriba)",
+      datePromisePlaceholder: "Shirin izoh yoki dress-kod (masalan: Tabassum bilan keling ✨)",
+      moods: [
+        "☕ Qahva va suhbat",
+        "🍽 Kechki ovqat",
+        "🎬 Kino va sayr",
+        "🌹 Syurpriz uchrashuv",
+      ],
+      styles: {
+        "Atirgul muhabbati": ["Atirgul muhabbati", "Yorqin pushti-qizil va iliq sevgi nuri"],
+        "Shampan va Marjon": ["Shampan va Marjon", "Quyoshli marjon va shampan tillasi"],
+        "Tungi romantika": ["Tungi romantika", "Olcha-bordo fon va yulduzli osmon"],
+        "Bahoriy bog'": ["Bahoriy bog'", "Sakura pushtisi va lavanda nafisligi"],
+        "Oltin klassika": ["Oltin klassika", "Shampan tillasi va fil suyagi"],
+        "Zamonaviy milliy": ["Zamonaviy milliy", "Sharqona naqshlar va zumrad-tilla"],
+        "Minimalist oq": ["Minimalist oq", "Sof oq fon va jurnal uslubi"],
+        "Zumrad hashamat": ["Zumrad hashamat", "To'q zumrad va zarhal bezaklar"],
+        "Tungi VIP": ["Tungi VIP", "Qora olmos va pushti-oltin"],
+      },
       step3Title: "Shablon va uslubni tanlang",
       step3Sub: "9 ta yorqin va premium shablondan birini tanlang.",
       extraNoteLabel: "Qo'shimcha tilak yoki izoh (ixtiyoriy)",
@@ -101,7 +121,27 @@
       uploadSub: "Будет красиво отображаться в арке на обложке",
       clearPhoto: "Удалить",
       programLabel: "Программа дня / Таймлайн (необязательно)",
+      programPlaceholder: "18:00 - Сбор гостей\n19:00 - Праздничный ужин\n21:00 - Танцы и поздравления",
       fillSample: "✨ Вставить пример",
+      dateMoodHeader: "💘 Атмосфера свидания (особый формат)",
+      datePromisePlaceholder: "Милая заметка или дресс-код (напр.: Приходите с улыбкой ✨)",
+      moods: [
+        "☕ Кофе и беседа",
+        "🍽 Романтический ужин",
+        "🎬 Кино и прогулка",
+        "🌹 Сюрприз-свидание",
+      ],
+      styles: {
+        "Atirgul muhabbati": ["Любовь роз", "Яркий розово-алый свет и нежность"],
+        "Shampan va Marjon": ["Шампань и коралл", "Солнечный коралл и золотой блеск"],
+        "Tungi romantika": ["Ночная романтика", "Вишнёвый фон и звёздное небо"],
+        "Bahoriy bog'": ["Весенний сад", "Сакура и нежная лаванда"],
+        "Oltin klassika": ["Золотая классика", "Шампань золото и слоновая кость"],
+        "Zamonaviy milliy": ["Современный национальный", "Восточные узоры и изумруд"],
+        "Minimalist oq": ["Белый минимализм", "Чистый белый и журнальный стиль"],
+        "Zumrad hashamat": ["Изумрудная роскошь", "Глубокий изумруд и золотой декор"],
+        "Tungi VIP": ["Ночной VIP", "Чёрный бриллиант и розовое золото"],
+      },
       step3Title: "Выберите шаблон и стиль",
       step3Sub: "Выберите один из 9 ярких премиум-шаблонов.",
       extraNoteLabel: "Дополнительное пожелание (необязательно)",
@@ -156,7 +196,27 @@
       uploadSub: "Displayed inside an elegant arch frame on the cover",
       clearPhoto: "Remove",
       programLabel: "Event Program / Timeline (optional)",
+      programPlaceholder: "18:00 - Guest arrival\n19:00 - Dinner & toasts\n21:00 - Music & dancing",
       fillSample: "✨ Insert sample",
+      dateMoodHeader: "💘 Date Atmosphere (special experience)",
+      datePromisePlaceholder: "Sweet note or dress code (e.g. Come with a smile ✨)",
+      moods: [
+        "☕ Coffee & chat",
+        "🍽 Romantic dinner",
+        "🎬 Cinema & walk",
+        "🌹 Surprise date",
+      ],
+      styles: {
+        "Atirgul muhabbati": ["Rose Romance", "Vibrant rose-pink & warm glow"],
+        "Shampan va Marjon": ["Champagne & Coral", "Sunlit coral & warm gold"],
+        "Tungi romantika": ["Midnight Romance", "Deep cherry & starry sky"],
+        "Bahoriy bog'": ["Spring Garden", "Cherry blossom & soft lavender"],
+        "Oltin klassika": ["Golden Classic", "Champagne gold & warm ivory"],
+        "Zamonaviy milliy": ["Modern National", "Eastern ornaments & emerald gold"],
+        "Minimalist oq": ["Minimalist White", "Pure white & editorial style"],
+        "Zumrad hashamat": ["Emerald Luxury", "Deep emerald & gold leaf accents"],
+        "Tungi VIP": ["Night VIP", "Obsidian black & rose gold"],
+      },
       step3Title: "Choose Template & Style",
       step3Sub: "Pick one of 9 vibrant premium templates.",
       extraNoteLabel: "Additional Wish or Note (optional)",
@@ -260,7 +320,26 @@
     document.getElementById("uploadSub").textContent = dict.uploadSub;
     clearPhotoBtn.textContent = dict.clearPhoto;
     document.getElementById("programLabel").textContent = dict.programLabel;
+    programScheduleInput.placeholder = dict.programPlaceholder;
     fillSampleProgramBtn.textContent = dict.fillSample;
+
+    const dateHeaderEl = document.querySelector(".date-extras-header");
+    if (dateHeaderEl) dateHeaderEl.textContent = dict.dateMoodHeader;
+    datePromiseInput.placeholder = dict.datePromisePlaceholder;
+    document.querySelectorAll("#dateMoodGrid .mood-btn").forEach((btn, idx) => {
+      if (dict.moods[idx]) btn.textContent = dict.moods[idx];
+    });
+
+    document.querySelectorAll("#designStyleList .style-card").forEach((card) => {
+      const styleKey = card.dataset.value;
+      const tr = dict.styles[styleKey];
+      if (tr) {
+        const strong = card.querySelector(".style-info strong");
+        const span = card.querySelector(".style-info span");
+        if (strong) strong.textContent = tr[0];
+        if (span) span.textContent = tr[1];
+      }
+    });
 
     document.getElementById("step3Title").textContent = dict.step3Title;
     document.getElementById("step3Sub").textContent = dict.step3Sub;
