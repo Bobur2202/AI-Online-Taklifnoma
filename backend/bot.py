@@ -75,15 +75,18 @@ async def cmd_start(message: Message, bot: Bot) -> None:
 
     first_name = html.escape(user.first_name) if user and user.first_name else "Mehmon"
     welcome_text = (
-        f"Assalomu alaykum, <b>{first_name}</b>! 👋\n\n"
-        "Men sizga sun'iy intellekt (AI) yordamida bir necha soniyada "
-        "<b>premium onlayn taklifnomalar</b> (to'y, nikoh, tug'ilgan kun, yubiley) "
-        "yaratib beruvchi botman.\n\n"
-        "✨ <b>Imkoniyatlar:</b>\n"
-        "• 5 xil hashamatli dizayn uslubi\n"
+        f"Assalomu alaykum, <b>{first_name}</b>! 💖\n\n"
+        "Men sun'iy intellekt (AI) yordamida bir necha soniyada "
+        "<b>premium onlayn taklifnomalar</b> yaratib beruvchi botman.\n\n"
+        "✨ <b>Nimalar yarata olasiz?</b>\n"
+        "• 💍 Nikoh to'yi, 👑 Sunnat to'yi, 🎂 Tug'ilgan kun, 🥂 Yubiley\n"
+        "• 💌 <b>Uchrashuvga taklif</b> — romantik konvert, yurakchalar va o'zgacha «Ha / Yo'q» o'yini\n\n"
+        "🎨 <b>Imkoniyatlar:</b>\n"
+        "• 9 ta yorqin va hashamatli vizual shablon\n"
         "• O'zbek, Rus va Ingliz tillarida\n"
-        "• Jonli teskari sanoq (Countdown) va xarita tugmasi\n"
-        "• Mehmonlar javobi (RSVP) to'g'ridan-to'g'ri sizning Telegramingizga keladi!\n\n"
+        "• Muqova surati yuklash va Tadbir dasturi (Timeline)\n"
+        "• Jonli teskari sanoq, mini-kalendar, xarita va fon musiqasi\n"
+        "• Mehmonlar javobi (RSVP) darhol sizning Telegramingizga keladi!\n\n"
         "Boshlash uchun quyidagi tugmani bosing 👇"
     )
 
