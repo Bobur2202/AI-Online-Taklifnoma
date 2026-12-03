@@ -722,65 +722,41 @@
     }
   });
 
-  // Fon musiqasini oldindan eshitib ko'rish (Web Audio API)
-  let previewAudioCtx = null;
-  let previewTimer = null;
+  // Fon musiqasini oldindan eshitib ko'rish (Haqiqiy MP3)
+  const MUSIC_FILES = {
+    "Romantik pianino": "/webapp/audio/piano.mp3",
+    "Klassik arfa": "/webapp/audio/harp.mp3",
+    "Milliy mayin kuy": "/webapp/audio/romantic.mp3",
+  };
+  let previewAudio = null;
 
   function stopMusicPreview() {
-    if (previewTimer) {
-      clearInterval(previewTimer);
-      previewTimer = null;
-    }
-    if (previewAudioCtx) {
-      previewAudioCtx.close().catch(() => {});
-      previewAudioCtx = null;
+    if (previewAudio) {
+      previewAudio.pause();
+      previewAudio.currentTime = 0;
+      previewAudio = null;
     }
     musicPreviewBtn.classList.remove("playing");
     musicPreviewBtn.textContent = "▶";
   }
 
   musicPreviewBtn.addEventListener("click", () => {
-    if (previewTimer || musicStyleSelect.value === "Musiqasiz") {
+    if (previewAudio || musicStyleSelect.value === "Musiqasiz") {
       stopMusicPreview();
       return;
     }
 
-    const AudioCtx = window.AudioContext || window.webkitAudioContext;
-    if (!AudioCtx) return;
-    previewAudioCtx = new AudioCtx();
+    const src = MUSIC_FILES[musicStyleSelect.value] || MUSIC_FILES["Romantik pianino"];
+    previewAudio = new Audio(src);
+    previewAudio.volume = 0.7;
+    previewAudio.play().catch(() => {});
+    previewAudio.addEventListener("ended", stopMusicPreview);
     musicPreviewBtn.classList.add("playing");
     musicPreviewBtn.textContent = "⏹";
-
-    const melodies = {
-      "Romantik pianino": [261.63, 329.63, 392.0, 523.25, 493.88, 392.0],
-      "Klassik arfa": [293.66, 369.99, 440.0, 587.33, 440.0, 369.99],
-      "Milliy mayin kuy": [220.0, 261.63, 293.66, 329.63, 293.66, 261.63],
-    };
-    const notes = melodies[musicStyleSelect.value] || melodies["Romantik pianino"];
-    let idx = 0;
-
-    const playNote = () => {
-      if (!previewAudioCtx) return;
-      const osc = previewAudioCtx.createOscillator();
-      const gain = previewAudioCtx.createGain();
-      osc.type = musicStyleSelect.value === "Klassik arfa" ? "triangle" : "sine";
-      osc.frequency.value = notes[idx % notes.length];
-      idx++;
-      gain.gain.setValueAtTime(0.001, previewAudioCtx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.08, previewAudioCtx.currentTime + 0.08);
-      gain.gain.exponentialRampToValueAtTime(0.001, previewAudioCtx.currentTime + 0.75);
-      osc.connect(gain);
-      gain.connect(previewAudioCtx.destination);
-      osc.start();
-      osc.stop(previewAudioCtx.currentTime + 0.8);
-    };
-
-    playNote();
-    previewTimer = setInterval(playNote, 650);
   });
 
   musicStyleSelect.addEventListener("change", () => {
-    if (previewTimer) stopMusicPreview();
+    if (previewAudio) stopMusicPreview();
   });
 
   // Tablar ("Yaratish" | "Taklifnomalarim")

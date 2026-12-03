@@ -122,9 +122,10 @@ DESIGN & UX REQUIREMENTS (MOBILE-FIRST 9:16):
    - Handle `response.ok` by replacing or updating the form area with a beautiful thank-you confirmation message in the requested language. Handle errors gracefully with an alert/inline message.
 8. Language Consistency:
    - Every single visible text (opening button, headings, countdown labels: Days/Hours/Min/Sec, map button, RSVP labels, thank-you message, footer) MUST be written naturally in the requested language (`O'zbek`, `Rus`, or `Ingliz`).
-9. Ambient Music Button (Web Audio API):
-   - Add a sleek floating music toggle button (`🎵`) in the top-right corner.
-   - Clicking it plays/pauses a gentle, warm ambient piano/pad chord progression generated purely with the browser's `AudioContext` (Web Audio API), with zero external audio URLs.
+9. Background Music Player (Real MP3 Audio):
+   - When a music file URL is provided, include `<audio id="bgMusic" loop preload="auto" src="MUSIC_SRC"></audio>` and a sleek floating music toggle button (`🎵`) in the top-right corner.
+   - Start playing `bgMusic.play().catch(() => {})` automatically when the user clicks the Opening Screen button, and let the floating `🎵` button toggle play/pause cleanly.
+   - NEVER use Web Audio API oscillators or beep sounds!
 10. Mini-Calendar & "Add to Calendar" Button:
    - Render a clean monthly mini-calendar widget (via JS from `event_datetime`) highlighting the exact event day with a glowing circle.
    - Below it, include an "Add to Calendar / Kalendarga qo'shish / Добавить в календарь" button linking to Google Calendar (`https://calendar.google.com/calendar/render?action=TEMPLATE&...`).
@@ -251,6 +252,18 @@ SPECIAL ROMANTIC DATE INVITATION MODE (MUST STAND OUT FROM STANDARD INVITATIONS)
         else "Create a tasteful 3-4 item Event Program / Timeline appropriate for this event type and language."
     )
 
+    music_map = {
+        "Romantik pianino": "/webapp/audio/piano.mp3",
+        "Klassik arfa": "/webapp/audio/harp.mp3",
+        "Milliy mayin kuy": "/webapp/audio/romantic.mp3",
+    }
+    music_src = music_map.get(music_style)
+    music_instruction = (
+        f'Background Music: Include `<audio id="bgMusic" loop preload="auto" src="{music_src}"></audio>` and play it on Opening Screen click + toggle with floating `🎵` button.'
+        if music_src
+        else "Background Music: No music (omit `<audio>` and music toggle button)."
+    )
+
     user_prompt = f"""
 Create a premium, bespoke digital invitation HTML page with the following exact details:
 
@@ -266,7 +279,7 @@ Create a premium, bespoke digital invitation HTML page with the following exact 
 - Additional Note / Wish from Host: {extra_note if extra_note else "Create a warm, tasteful invitation greeting appropriate for this event type and language."}
 - {photo_instruction}
 - {program_instruction}
-- Background Music Style: {music_style} (If "Musiqasiz", omit the music button; otherwise generate a gentle Web Audio API melody matching "{music_style}").
+- {music_instruction}
 {special_date_instructions}
 Important check:
 - The RSVP form JavaScript MUST `fetch('/api/rsvp/{invite_id}', {{ method: 'POST', headers: {{ 'Content-Type': 'application/json' }}, body: JSON.stringify({{ guest_name, status, guests_count, message }}) }})`.
