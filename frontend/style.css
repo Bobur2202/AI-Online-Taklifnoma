@@ -493,6 +493,14 @@ body::after {
 .swatch-flight { background: linear-gradient(155deg, #0f172a, #1e293b 60%, #f59e0b); color: #fff; }
 .swatch-chest { background: linear-gradient(155deg, #831843, #db2777 55%, #fbbf24); color: #fff; }
 
+/* Maxsus uchrashuv shablonlari swatchlari */
+.swatch-love-letter { background: linear-gradient(155deg, #fff5f5, #fecdd3 45%, #be123c); color: #fff; }
+.swatch-starry-date { background: linear-gradient(155deg, #0f0720, #3b0764 55%, #ec4899); color: #fff; }
+.swatch-coffee-sun { background: linear-gradient(155deg, #fef3c7, #f59e0b 55%, #92400e); color: #fff; }
+.swatch-cinema-night { background: linear-gradient(155deg, #18181b, #991b1b 55%, #fbbf24); color: #fff; }
+.swatch-sakura { background: linear-gradient(155deg, #fdf2f8, #f9a8d4 55%, #c084fc); color: #fff; }
+.swatch-surprise-box { background: linear-gradient(155deg, #be185d, #f43f5e 55%, #fbbf24); color: #fff; }
+
 /* Top Nav Tabs */
 .nav-tabs {
   display: grid;

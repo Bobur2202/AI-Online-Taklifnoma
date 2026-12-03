@@ -73,7 +73,27 @@
       tabCreate: "✨ Yaratish",
       tabMy: "📋 Taklifnomalarim",
       musicLabel: "Fon musiqasi",
-      musicOpts: ["🎹 Romantik pianino", "🎻 Klassik arfa", "🎶 Milliy mayin kuy", "🔇 Musiqasiz"],
+      musicOpts: [
+        "🎹 Romantik pianino",
+        "🎻 Klassik arfa",
+        "💖 Sevgi kuylari",
+        "🌙 Tungi serenada",
+        "🌸 Bahoriy vals",
+        "✨ Sehrli nay va arfa",
+        "☕ Iliq akustik gitara",
+        "🥂 Bayramona skripka",
+        "🔇 Musiqasiz",
+      ],
+      step3DateTitle: "💌 Uchrashuv uchun maxsus shablon",
+      step3DateSub: "Faqat romantik uchrashuvlar uchun yaratilgan 6 ta o'zgacha shablon.",
+      dateStyles: {
+        "Sevgi maktubi": ["Sevgi maktubi", "Qizil mum muhr va atirgul barglari"],
+        "Tungi yulduzlar": ["Tungi yulduzlar", "Yulduzli osmon va neon yurakchalar"],
+        "Qahva va Quyosh": ["Qahva va Quyosh", "Iliq karamel, latte va quyosh nuri"],
+        "Kino oqshomi": ["Kino oqshomi", "Retro chipta va oqshom seansi"],
+        "Sakura bog'i": ["Sakura bog'i", "Uchayotgan yaproqlar va lavanda"],
+        "Sirli syurpriz": ["Sirli syurpriz", "Oltin lenta va yurak urishi effekti"],
+      },
       personalLinkLabel: "💌 Mehmon ismi bilan shaxsiy havola (ixtiyoriy)",
       guestPlaceholder: "Masalan: Madina",
       sharePersonalBtn: "📤 Yuborish",
@@ -162,7 +182,27 @@
       tabCreate: "✨ Создать",
       tabMy: "📋 Мои приглашения",
       musicLabel: "Фоновая музыка",
-      musicOpts: ["🎹 Романтическое пианино", "🎻 Классическая арфа", "🎶 Нежная мелодия", "🔇 Без музыки"],
+      musicOpts: [
+        "🎹 Романтическое пианино",
+        "🎻 Классическая арфа",
+        "💖 Мелодия любви",
+        "🌙 Ночная серенада",
+        "🌸 Весенний вальс",
+        "✨ Волшебная флейта",
+        "☕ Тёплая гитара",
+        "🥂 Праздничная скрипка",
+        "🔇 Без музыки",
+      ],
+      step3DateTitle: "💌 Особый шаблон для свидания",
+      step3DateSub: "6 уникальных романтических шаблонов специально для встречи.",
+      dateStyles: {
+        "Sevgi maktubi": ["Любовное письмо", "Сургучная печать и лепестки роз"],
+        "Tungi yulduzlar": ["Ночные звёзды", "Звёздное небо и неоновые сердца"],
+        "Qahva va Quyosh": ["Кофе и Солнце", "Тёплая карамель и уют кафе"],
+        "Kino oqshomi": ["Киновечер", "Ретро-билет и вечерний сеанс"],
+        "Sakura bog'i": ["Сад сакуры", "Летящие лепестки и лаванда"],
+        "Sirli syurpriz": ["Тайный сюрприз", "Золотая лента и биение сердца"],
+      },
       personalLinkLabel: "💌 Персональная ссылка с именем гостя",
       guestPlaceholder: "Например: Мадина",
       sharePersonalBtn: "📤 Отправить",
@@ -251,7 +291,27 @@
       tabCreate: "✨ Create",
       tabMy: "📋 My Invitations",
       musicLabel: "Background Music",
-      musicOpts: ["🎹 Romantic Piano", "🎻 Classic Harp", "🎶 Gentle Folk", "🔇 No Music"],
+      musicOpts: [
+        "🎹 Romantic Piano",
+        "🎻 Classic Harp",
+        "💖 Love Melodies",
+        "🌙 Night Serenade",
+        "🌸 Spring Waltz",
+        "✨ Magic Flute & Harp",
+        "☕ Warm Acoustic Guitar",
+        "🥂 Festive Violin",
+        "🔇 No Music",
+      ],
+      step3DateTitle: "💌 Special Date Template",
+      step3DateSub: "6 exclusive romantic templates crafted just for your date.",
+      dateStyles: {
+        "Sevgi maktubi": ["Love Letter", "Wax seal & floating rose petals"],
+        "Tungi yulduzlar": ["Starry Night", "Starlight sky & neon hearts"],
+        "Qahva va Quyosh": ["Coffee & Sunshine", "Warm caramel, latte & cozy vibe"],
+        "Kino oqshomi": ["Movie Night", "Retro cinema ticket & evening show"],
+        "Sakura bog'i": ["Sakura Garden", "Floating blossoms & soft lavender"],
+        "Sirli syurpriz": ["Secret Surprise", "Golden ribbon & heartbeat reveal"],
+      },
       personalLinkLabel: "💌 Personal Link with Guest Name (optional)",
       guestPlaceholder: "e.g. Madina",
       sharePersonalBtn: "📤 Send",
@@ -283,6 +343,7 @@
     event_type: "Nikoh to'yi",
     language: "O'zbek",
     design_style: "Atirgul muhabbati",
+    date_design_style: "Sevgi maktubi",
     date_mood: "Qahva va samimiy suhbat",
     photo_data: null,
     generatedUrl: "",
@@ -393,6 +454,17 @@
       }
     });
 
+    document.querySelectorAll("#dateStyleList .style-card").forEach((card) => {
+      const styleKey = card.dataset.value;
+      const tr = dict.dateStyles?.[styleKey];
+      if (tr) {
+        const strong = card.querySelector(".style-info strong");
+        const span = card.querySelector(".style-info span");
+        if (strong) strong.textContent = tr[0];
+        if (span) span.textContent = tr[1];
+      }
+    });
+
     document.getElementById("step3Title").textContent = dict.step3Title;
     document.getElementById("step3Sub").textContent = dict.step3Sub;
     document.getElementById("extraNoteLabel").textContent = dict.extraNoteLabel;
@@ -445,10 +517,31 @@
     }
   }
 
+  function updateStep3ForEventType() {
+    const dict = t();
+    const isDateInvite = state.event_type === "Uchrashuvga taklif";
+    const regularList = document.getElementById("designStyleList");
+    const dateList = document.getElementById("dateStyleList");
+
+    if (regularList && dateList) {
+      regularList.classList.toggle("hidden", isDateInvite);
+      dateList.classList.toggle("hidden", !isDateInvite);
+    }
+
+    document.getElementById("step3Title").textContent = isDateInvite
+      ? dict.step3DateTitle
+      : dict.step3Title;
+    document.getElementById("step3Sub").textContent = isDateInvite
+      ? dict.step3DateSub
+      : dict.step3Sub;
+  }
+
   function showStep(stepNum) {
     state.step = stepNum;
     if (stepNum === 2) {
       updateStep2ForEventType();
+    } else if (stepNum === 3) {
+      updateStep3ForEventType();
     }
 
     stepPanels.forEach((panel) => {
@@ -506,6 +599,7 @@
   bindSelectionGroup("eventTypeGrid", ".choice-card", "event_type");
   bindSelectionGroup("languageGroup", ".pill-btn", "language", () => applyLanguage());
   bindSelectionGroup("designStyleList", ".style-card", "design_style");
+  bindSelectionGroup("dateStyleList", ".style-card", "date_design_style");
   bindSelectionGroup("dateMoodGrid", ".mood-btn", "date_mood");
 
   document.getElementById("toStep2Btn").addEventListener("click", () => showStep(2));
@@ -616,7 +710,10 @@
       event_datetime: eventDatetimeInput.value,
       venue_name: venueNameInput.value.trim(),
       map_url: mapUrlInput.value.trim() || null,
-      design_style: state.design_style,
+      design_style:
+        state.event_type === "Uchrashuvga taklif"
+          ? state.date_design_style
+          : state.design_style,
       extra_note: combinedNote || null,
       program_schedule: programScheduleInput.value.trim() || null,
       music_style: musicStyleSelect.value,
@@ -726,7 +823,12 @@
   const MUSIC_FILES = {
     "Romantik pianino": "/webapp/audio/piano.mp3",
     "Klassik arfa": "/webapp/audio/harp.mp3",
-    "Milliy mayin kuy": "/webapp/audio/romantic.mp3",
+    "Sevgi kuylari": "/webapp/audio/romantic.mp3",
+    "Tungi serenada": "/webapp/audio/serenade.mp3",
+    "Bahoriy vals": "/webapp/audio/waltz.mp3",
+    "Sehrli nay va arfa": "/webapp/audio/magical.mp3",
+    "Iliq akustik gitara": "/webapp/audio/acoustic.mp3",
+    "Bayramona skripka": "/webapp/audio/violin.mp3",
   };
   let previewAudio = null;
 

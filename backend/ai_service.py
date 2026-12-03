@@ -76,6 +76,31 @@ STYLE_DESCRIPTIONS = {
         "opening screen with glowing sparkles, revealing golden rings/scroll inside, warm blush cards (#FFF1F5), "
         "Cormorant Garamond & Plus Jakarta Sans fonts."
     ),
+    "Sevgi maktubi": (
+        "Intimate Love Letter Date aesthetic: warm parchment cream (#FFF9F5), deep crimson wax seal (#BE123C), "
+        "soft blush rose (#FFE4E6), handwritten cursive accents (Great Vibes / Dancing Script + Plus Jakarta Sans), "
+        "envelope opening reveal and floating rose petals."
+    ),
+    "Tungi yulduzlar": (
+        "Starry Midnight Date aesthetic: deep cosmic violet-black (#0F0720), glowing neon-pink (#EC4899) and "
+        "soft starlight gold (#FDE047), twinkling CSS stars, glassmorphism cards, dreamy evening walk mood."
+    ),
+    "Qahva va Quyosh": (
+        "Cozy Coffee & Sunshine Date aesthetic: warm latte cream (#FEF3C7), caramel amber (#D97706), "
+        "espresso ink (#451A03), sunlit morning glow, minimalist cafe menu style cards for date plan."
+    ),
+    "Kino oqshomi": (
+        "Retro Cinema Date Night aesthetic: velvet cinema red (#991B1B), dark charcoal (#18181B), "
+        "marquee warm gold (#FBBF24), vintage movie ticket perforation dividers, 'Now Showing: Our Date' hero."
+    ),
+    "Sakura bog'i": (
+        "Dreamy Sakura Blossom Date aesthetic: soft sakura pink (#FDF2F8), petal rose (#F472B6), "
+        "gentle lavender (#C084FC), floating cherry blossom petals CSS animation, poetic and tender vibe."
+    ),
+    "Sirli syurpriz": (
+        "Mystery Gift Surprise Date aesthetic: vibrant fuchsia-rose (#BE185D), sparkling gold ribbon (#FBBF24), "
+        "pulsing heartbeat gift reveal on Opening Screen, playful and exciting romantic surprise."
+    ),
 }
 
 SYSTEM_PROMPT = """You are a world-class luxury digital invitation designer and senior front-end engineer.
@@ -255,7 +280,12 @@ SPECIAL ROMANTIC DATE INVITATION MODE (MUST STAND OUT FROM STANDARD INVITATIONS)
     music_map = {
         "Romantik pianino": "/webapp/audio/piano.mp3",
         "Klassik arfa": "/webapp/audio/harp.mp3",
-        "Milliy mayin kuy": "/webapp/audio/romantic.mp3",
+        "Sevgi kuylari": "/webapp/audio/romantic.mp3",
+        "Tungi serenada": "/webapp/audio/serenade.mp3",
+        "Bahoriy vals": "/webapp/audio/waltz.mp3",
+        "Sehrli nay va arfa": "/webapp/audio/magical.mp3",
+        "Iliq akustik gitara": "/webapp/audio/acoustic.mp3",
+        "Bayramona skripka": "/webapp/audio/violin.mp3",
     }
     music_src = music_map.get(music_style)
     music_instruction = (
