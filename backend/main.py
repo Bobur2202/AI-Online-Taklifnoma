@@ -25,8 +25,11 @@ from backend.bot import create_bot_and_dispatcher, notify_owner_rsvp
 from backend.database import (
     create_invitation,
     create_rsvp,
+    delete_invitation,
     generate_unique_slug,
     get_invitation,
+    get_invitation_rsvps,
+    get_user_invitations,
     init_db,
 )
 
@@ -77,6 +80,7 @@ class GenerateRequest(BaseModel):
     design_style: str = Field(default="Atirgul muhabbati", min_length=2, max_length=80)
     extra_note: Optional[str] = Field(default=None, max_length=1000)
     program_schedule: Optional[str] = Field(default=None, max_length=1200)
+    music_style: str = Field(default="Romantik pianino", max_length=80)
     photo_data: Optional[str] = Field(default=None, max_length=1_500_000)
 
 
@@ -208,6 +212,7 @@ async def api_generate_invitation(payload: GenerateRequest, request: Request):
             design_style=payload.design_style.strip(),
             extra_note=payload.extra_note.strip() if payload.extra_note else None,
             program_schedule=payload.program_schedule.strip() if payload.program_schedule else None,
+            music_style=payload.music_style.strip(),
             has_photo=has_photo,
         )
     except Exception as exc:
@@ -359,3 +364,54 @@ async def submit_rsvp(invite_id: str, payload: RSVPRequest, request: Request):
         "rsvp_id": rsvp_id,
         "message": "Javobingiz muvaffaqiyatli yuborildi!",
     }
+
+
+@app.get("/api/rsvp/{invite_id}")
+async def list_rsvps(invite_id: str):
+    """Taklifnomaga kelgan mehmon javoblari va tilaklarini qaytaradi."""
+    await ensure_db_initialized()
+    invitation = await get_invitation(invite_id)
+    if not invitation:
+        raise HTTPException(status_code=404, detail="Taklifnoma topilmadi")
+    rsvps = await get_invitation_rsvps(invite_id)
+    return {"invite_id": invite_id, "rsvps": rsvps}
+
+
+@app.get("/api/my-invitations/{telegram_id}")
+async def list_my_invitations(telegram_id: int, request: Request):
+    """Foydalanuvchining barcha taklifnomalarini va RSVP sonini qaytaradi."""
+    await ensure_db_initialized()
+    invites = await get_user_invitations(telegram_id)
+
+    scheme = request.headers.get("x-forwarded-proto", request.url.scheme)
+    host = request.headers.get("host")
+    base = f"{scheme}://{host}" if host else BASE_URL
+
+    enriched = []
+    for inv in invites:
+        rsvps = await get_invitation_rsvps(inv["id"])
+        going_count = sum(
+            r.get("guests_count", 1)
+            for r in rsvps
+            if str(r.get("status", "")).lower() in {"going", "boraman", "yes", "attending"}
+        )
+        enriched.append(
+            {
+                **inv,
+                "url": f"{base}/invite/{inv['id']}",
+                "rsvp_total": len(rsvps),
+                "going_guests": going_count,
+                "rsvps": rsvps,
+            }
+        )
+    return {"invitations": enriched}
+
+
+@app.delete("/api/invitations/{invite_id}")
+async def remove_invitation(invite_id: str, telegram_id: int = 0):
+    """Taklifnomani o'chiradi."""
+    await ensure_db_initialized()
+    deleted = await delete_invitation(invite_id, telegram_id)
+    if not deleted:
+        raise HTTPException(status_code=404, detail="Taklifnoma topilmadi yoki ruxsat yo'q")
+    return {"ok": True}

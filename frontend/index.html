@@ -19,6 +19,10 @@
         <h1 id="brandTitle">Yorqin Onlayn Taklifnoma</h1>
         <p class="brand-sub" id="brandSub">Har bir taklifnoma — yurakdan chiqqan unutilmas taassurot</p>
       </div>
+      <div class="nav-tabs" id="navTabs">
+        <button type="button" class="nav-tab active" data-tab="create" id="tabCreateBtn">✨ Yaratish</button>
+        <button type="button" class="nav-tab" data-tab="my" id="tabMyBtn">📋 Taklifnomalarim</button>
+      </div>
       <div class="stepper" id="stepper">
         <div class="step-dot active" data-step="1">1</div>
         <div class="step-line"></div>
@@ -320,6 +324,58 @@
               </div>
               <span class="style-check">✓</span>
             </button>
+
+            <button type="button" class="style-card" data-value="Teatr afishasi">
+              <div class="style-preview swatch-theater">
+                <span class="preview-badge">🎭 Kreativ</span>
+                <div class="preview-arch">🎪</div>
+                <div class="preview-lines"></div>
+              </div>
+              <div class="style-info">
+                <strong>Teatr afishasi</strong>
+                <span>4 pardali spektakl va qizil parda</span>
+              </div>
+              <span class="style-check">✓</span>
+            </button>
+
+            <button type="button" class="style-card" data-value="Aviachipta">
+              <div class="style-preview swatch-flight">
+                <span class="preview-badge">✈️ Kreativ</span>
+                <div class="preview-arch">🎫</div>
+                <div class="preview-lines"></div>
+              </div>
+              <div class="style-info">
+                <strong>Aviachipta</strong>
+                <span>Boarding pass va viza muhri</span>
+              </div>
+              <span class="style-check">✓</span>
+            </button>
+
+            <button type="button" class="style-card" data-value="Sehrli sandiq">
+              <div class="style-preview swatch-chest">
+                <span class="preview-badge">🎁 3D Effekt</span>
+                <div class="preview-arch">💎</div>
+                <div class="preview-lines"></div>
+              </div>
+              <div class="style-info">
+                <strong>Sehrli sandiq</strong>
+                <span>Oltin sandiq ochilishi va nur</span>
+              </div>
+              <span class="style-check">✓</span>
+            </button>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" id="musicLabel" for="musicStyle">Fon musiqasi</label>
+            <div class="music-row">
+              <select id="musicStyle" class="input-control">
+                <option value="Romantik pianino">🎹 Romantik pianino</option>
+                <option value="Klassik arfa">🎻 Klassik arfa</option>
+                <option value="Milliy mayin kuy">🎶 Milliy mayin kuy</option>
+                <option value="Musiqasiz">🔇 Musiqasiz</option>
+              </select>
+              <button type="button" class="music-preview-btn" id="musicPreviewBtn" title="Tinglash">▶</button>
+            </div>
           </div>
 
           <div class="field-group">
@@ -366,6 +422,14 @@
         <button type="button" class="copy-btn" id="copyLinkBtn" title="Nusxa olish">📋</button>
       </div>
 
+      <div class="personal-link-card">
+        <label id="personalLinkLabel" for="guestNameInput">💌 Mehmon ismi bilan shaxsiy havola (ixtiyoriy)</label>
+        <div class="personal-link-row">
+          <input type="text" id="guestNameInput" class="input-control" placeholder="Masalan: Madina" maxlength="60" />
+          <button type="button" class="sm-btn primary" id="sharePersonalBtn">📤 Yuborish</button>
+        </div>
+      </div>
+
       <div class="result-actions">
         <button type="button" class="btn btn-primary btn-full" id="previewBtn">
           👁 Ko'rish
@@ -377,6 +441,15 @@
           ➕ Yana yaratish
         </button>
       </div>
+    </section>
+
+    <!-- My Invitations Screen -->
+    <section class="hidden" id="myInvitesScreen">
+      <div class="step-title">
+        <h2 id="myInvitesTitle">Mening taklifnomalarim</h2>
+        <p id="myInvitesSub">Yaratilgan taklifnomalar, shaxsiy havolalar va mehmonlar javoblari.</p>
+      </div>
+      <div class="my-list" id="myInvitesList"></div>
     </section>
   </div>
 

@@ -224,3 +224,15 @@ async def get_invitation_rsvps(invite_id: str) -> list[dict[str, Any]]:
         )
         rows = await cursor.fetchall()
         return [dict(row) for row in rows]
+
+
+async def delete_invitation(invite_id: str, owner_telegram_id: int) -> bool:
+    """Taklifnomani egasining Telegram ID si bo'yicha o'chiradi."""
+    async with aiosqlite.connect(DATABASE_PATH) as db:
+        await db.execute("PRAGMA foreign_keys = ON;")
+        cursor = await db.execute(
+            "DELETE FROM invitations WHERE id = ? AND owner_telegram_id = ?",
+            (invite_id, owner_telegram_id),
+        )
+        await db.commit()
+        return cursor.rowcount > 0

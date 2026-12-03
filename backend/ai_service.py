@@ -60,6 +60,22 @@ STYLE_DESCRIPTIONS = {
         "Midnight obsidian (#0A0C12), dark slate glassmorphism cards, rose-gold & champagne (#E5B869), "
         "subtle glowing radial gradients, Cinzel & Montserrat fonts, exclusive evening VIP gala."
     ),
+    "Teatr afishasi": (
+        "Grand Theatrical Playbill / '4-Act Premiere' aesthetic: deep velvet bordeaux curtains (#4A0816), "
+        "warm spotlight gold (#F5C451), cream playbill paper (#FAF3E3), Playfair Display & Cinzel fonts. "
+        "Style the Opening Screen as parting velvet theater curtains, format the Event Program as 'Acts / Pardalar' "
+        "(I, II, III, IV), and style the Guestbook as 'Critics & Guests Reviews'."
+    ),
+    "Aviachipta": (
+        "Luxury Boarding Pass / Flight Departure Board aesthetic: crisp ivory ticket card (#FDFBF7) on "
+        "deep navy slate (#0F172A), aviation gold (#D97706), perforated ticket divider, barcode SVG, "
+        "monospacedeparture board styling for the Event Program, and a 'Passport Stamp / Visa' animation on RSVP."
+    ),
+    "Sehrli sandiq": (
+        "Enchanted Jewelry Chest reveal: royal magenta-rose (#9D174D) and antique gold (#F59E0B) treasure box "
+        "opening screen with glowing sparkles, revealing golden rings/scroll inside, warm blush cards (#FFF1F5), "
+        "Cormorant Garamond & Plus Jakarta Sans fonts."
+    ),
 }
 
 SYSTEM_PROMPT = """You are a world-class luxury digital invitation designer and senior front-end engineer.
@@ -114,7 +130,15 @@ DESIGN & UX REQUIREMENTS (MOBILE-FIRST 9:16):
    - Below it, include an "Add to Calendar / Kalendarga qo'shish / Добавить в календарь" button linking to Google Calendar (`https://calendar.google.com/calendar/render?action=TEMPLATE&...`).
 11. Event Program / Timeline:
    - Include a stylish vertical timeline section ("Tadbir dasturi / Program / Программа дня") showing key moments with times.
-12. Reliability:
+12. Personalized Guest Greeting (`?guest=` URL param):
+   - In JS, read `const guest = new URLSearchParams(window.location.search).get('guest')`.
+   - If `guest` is present, display a warm personalized greeting on the Opening Screen and Hero section (e.g. `"Hurmatli " + guest + "!"` / `"Дорогой(ая) " + guest + "!"` / `"Dear " + guest + "!"`) and prefill the RSVP name input with `guest`.
+13. Dual Map Buttons (Google Maps & Yandex Maps):
+   - In the location section, if `map_url` is provided show the primary map button; ALSO provide side-by-side "Google Maps" (`https://www.google.com/maps/search/?api=1&query=...`) and "Yandex Maps" (`https://yandex.com/maps/?text=...`) buttons using the venue name so guests can choose their preferred navigator.
+14. Quick Wish Chips & Live Guestbook ("Tilaklar kitobi"):
+   - Above the RSVP message textarea, render 3 clickable quick-wish chip buttons in the requested language so guests can fill a warm wish in 1 tap.
+   - Below the RSVP form, include a "Tilaklar kitobi / Guestbook / Книга пожеланий" section that fetches `GET /api/rsvp/{INVITE_ID}` on load and renders recent guest wishes as stylish cards (filtering items with non-empty `message`).
+15. Reliability:
    - Do NOT rely on external image URLs (except `/invite/{INVITE_ID}/photo` ONLY when explicitly instructed that a photo was uploaded). Use pure CSS gradients, SVG ornaments, glassmorphism, and typography for a guaranteed 100% crisp visual result.
 """
 
@@ -195,6 +219,7 @@ async def generate_invitation_html(
     design_style: str,
     extra_note: Optional[str],
     program_schedule: Optional[str] = None,
+    music_style: str = "Romantik pianino",
     has_photo: bool = False,
 ) -> str:
     """
@@ -241,6 +266,7 @@ Create a premium, bespoke digital invitation HTML page with the following exact 
 - Additional Note / Wish from Host: {extra_note if extra_note else "Create a warm, tasteful invitation greeting appropriate for this event type and language."}
 - {photo_instruction}
 - {program_instruction}
+- Background Music Style: {music_style} (If "Musiqasiz", omit the music button; otherwise generate a gentle Web Audio API melody matching "{music_style}").
 {special_date_instructions}
 Important check:
 - The RSVP form JavaScript MUST `fetch('/api/rsvp/{invite_id}', {{ method: 'POST', headers: {{ 'Content-Type': 'application/json' }}, body: JSON.stringify({{ guest_name, status, guests_count, message }}) }})`.

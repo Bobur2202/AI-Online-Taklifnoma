@@ -66,7 +66,21 @@
         "Minimalist oq": ["Minimalist oq", "Sof oq fon va jurnal uslubi"],
         "Zumrad hashamat": ["Zumrad hashamat", "To'q zumrad va zarhal bezaklar"],
         "Tungi VIP": ["Tungi VIP", "Qora olmos va pushti-oltin"],
+        "Teatr afishasi": ["Teatr afishasi", "4 pardali spektakl va qizil parda"],
+        "Aviachipta": ["Aviachipta", "Boarding pass va viza muhri"],
+        "Sehrli sandiq": ["Sehrli sandiq", "Oltin sandiq ochilishi va nur"],
       },
+      tabCreate: "✨ Yaratish",
+      tabMy: "📋 Taklifnomalarim",
+      musicLabel: "Fon musiqasi",
+      musicOpts: ["🎹 Romantik pianino", "🎻 Klassik arfa", "🎶 Milliy mayin kuy", "🔇 Musiqasiz"],
+      personalLinkLabel: "💌 Mehmon ismi bilan shaxsiy havola (ixtiyoriy)",
+      guestPlaceholder: "Masalan: Madina",
+      sharePersonalBtn: "📤 Yuborish",
+      myInvitesTitle: "Mening taklifnomalarim",
+      myInvitesSub: "Yaratilgan taklifnomalar, shaxsiy havolalar va mehmonlar javoblari.",
+      noInvites: "Hali taklifnoma yaratilmagan. «✨ Yaratish» bo'limidan boshlang!",
+      rsvpEmpty: "Hali mehmonlar javob bermagan.",
       step3Title: "Shablon va uslubni tanlang",
       step3Sub: "9 ta yorqin va premium shablondan birini tanlang.",
       extraNoteLabel: "Qo'shimcha tilak yoki izoh (ixtiyoriy)",
@@ -141,7 +155,21 @@
         "Minimalist oq": ["Белый минимализм", "Чистый белый и журнальный стиль"],
         "Zumrad hashamat": ["Изумрудная роскошь", "Глубокий изумруд и золотой декор"],
         "Tungi VIP": ["Ночной VIP", "Чёрный бриллиант и розовое золото"],
+        "Teatr afishasi": ["Театральная афиша", "Спектакль в 4 актах и занавес"],
+        "Aviachipta": ["Авиабилет", "Посадочный талон и штамп визы"],
+        "Sehrli sandiq": ["Волшебный сундук", "Открытие сундука с сиянием"],
       },
+      tabCreate: "✨ Создать",
+      tabMy: "📋 Мои приглашения",
+      musicLabel: "Фоновая музыка",
+      musicOpts: ["🎹 Романтическое пианино", "🎻 Классическая арфа", "🎶 Нежная мелодия", "🔇 Без музыки"],
+      personalLinkLabel: "💌 Персональная ссылка с именем гостя",
+      guestPlaceholder: "Например: Мадина",
+      sharePersonalBtn: "📤 Отправить",
+      myInvitesTitle: "Мои приглашения",
+      myInvitesSub: "Ваши приглашения, персональные ссылки и ответы гостей.",
+      noInvites: "Пока нет приглашений. Создайте первое во вкладке «✨ Создать»!",
+      rsvpEmpty: "Гости ещё не оставили ответов.",
       step3Title: "Выберите шаблон и стиль",
       step3Sub: "Выберите один из 9 ярких премиум-шаблонов.",
       extraNoteLabel: "Дополнительное пожелание (необязательно)",
@@ -216,7 +244,21 @@
         "Minimalist oq": ["Minimalist White", "Pure white & editorial style"],
         "Zumrad hashamat": ["Emerald Luxury", "Deep emerald & gold leaf accents"],
         "Tungi VIP": ["Night VIP", "Obsidian black & rose gold"],
+        "Teatr afishasi": ["Theater Playbill", "4-act premiere & velvet curtains"],
+        "Aviachipta": ["Boarding Pass", "Flight ticket & passport stamp"],
+        "Sehrli sandiq": ["Magic Chest", "Enchanted treasure box reveal"],
       },
+      tabCreate: "✨ Create",
+      tabMy: "📋 My Invitations",
+      musicLabel: "Background Music",
+      musicOpts: ["🎹 Romantic Piano", "🎻 Classic Harp", "🎶 Gentle Folk", "🔇 No Music"],
+      personalLinkLabel: "💌 Personal Link with Guest Name (optional)",
+      guestPlaceholder: "e.g. Madina",
+      sharePersonalBtn: "📤 Send",
+      myInvitesTitle: "My Invitations",
+      myInvitesSub: "Your created invitations, personal guest links, and RSVPs.",
+      noInvites: "No invitations yet. Create your first one in the Create tab!",
+      rsvpEmpty: "No guest replies yet.",
       step3Title: "Choose Template & Style",
       step3Sub: "Pick one of 9 vibrant premium templates.",
       extraNoteLabel: "Additional Wish or Note (optional)",
@@ -277,6 +319,16 @@
   const previewBtn = document.getElementById("previewBtn");
   const shareBtn = document.getElementById("shareBtn");
   const createAnotherBtn = document.getElementById("createAnotherBtn");
+
+  const musicStyleSelect = document.getElementById("musicStyle");
+  const musicPreviewBtn = document.getElementById("musicPreviewBtn");
+  const guestNameInput = document.getElementById("guestNameInput");
+  const sharePersonalBtn = document.getElementById("sharePersonalBtn");
+  const tabCreateBtn = document.getElementById("tabCreateBtn");
+  const tabMyBtn = document.getElementById("tabMyBtn");
+  const stepperEl = document.getElementById("stepper");
+  const myInvitesScreen = document.getElementById("myInvitesScreen");
+  const myInvitesList = document.getElementById("myInvitesList");
 
   // Default sana: bugundan 7 kun keyin soat 19:00
   const defaultDate = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000);
@@ -354,6 +406,18 @@
     previewBtn.textContent = dict.previewBtn;
     shareBtn.textContent = dict.shareBtn;
     createAnotherBtn.textContent = dict.createAnotherBtn;
+
+    tabCreateBtn.textContent = dict.tabCreate;
+    tabMyBtn.textContent = dict.tabMy;
+    document.getElementById("musicLabel").textContent = dict.musicLabel;
+    Array.from(musicStyleSelect.options).forEach((opt, i) => {
+      if (dict.musicOpts[i]) opt.textContent = dict.musicOpts[i];
+    });
+    document.getElementById("personalLinkLabel").textContent = dict.personalLinkLabel;
+    guestNameInput.placeholder = dict.guestPlaceholder;
+    sharePersonalBtn.textContent = dict.sharePersonalBtn;
+    document.getElementById("myInvitesTitle").textContent = dict.myInvitesTitle;
+    document.getElementById("myInvitesSub").textContent = dict.myInvitesSub;
 
     updateStep2ForEventType();
   }
@@ -555,6 +619,7 @@
       design_style: state.design_style,
       extra_note: combinedNote || null,
       program_schedule: programScheduleInput.value.trim() || null,
+      music_style: musicStyleSelect.value,
       photo_data: state.photo_data || null,
     };
 
@@ -638,6 +703,193 @@
     formScreen.classList.remove("hidden");
     showStep(1);
   });
+
+  // Shaxsiy mehmon havolasi bilan ulashish (?guest=...)
+  sharePersonalBtn.addEventListener("click", () => {
+    if (!state.generatedUrl) return;
+    const gName = guestNameInput.value.trim();
+    const personalUrl = gName
+      ? `${state.generatedUrl}?guest=${encodeURIComponent(gName)}`
+      : state.generatedUrl;
+    const shareText = gName
+      ? `💌 ${gName}, ${titleNamesInput.value.trim()} — ${state.event_type}!`
+      : `✨ ${titleNamesInput.value.trim()} — ${state.event_type}`;
+    const shareUrl = `https://t.me/share/url?url=${encodeURIComponent(personalUrl)}&text=${encodeURIComponent(shareText)}`;
+    if (tg?.openTelegramLink) {
+      tg.openTelegramLink(shareUrl);
+    } else {
+      window.open(shareUrl, "_blank", "noopener,noreferrer");
+    }
+  });
+
+  // Fon musiqasini oldindan eshitib ko'rish (Web Audio API)
+  let previewAudioCtx = null;
+  let previewTimer = null;
+
+  function stopMusicPreview() {
+    if (previewTimer) {
+      clearInterval(previewTimer);
+      previewTimer = null;
+    }
+    if (previewAudioCtx) {
+      previewAudioCtx.close().catch(() => {});
+      previewAudioCtx = null;
+    }
+    musicPreviewBtn.classList.remove("playing");
+    musicPreviewBtn.textContent = "▶";
+  }
+
+  musicPreviewBtn.addEventListener("click", () => {
+    if (previewTimer || musicStyleSelect.value === "Musiqasiz") {
+      stopMusicPreview();
+      return;
+    }
+
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return;
+    previewAudioCtx = new AudioCtx();
+    musicPreviewBtn.classList.add("playing");
+    musicPreviewBtn.textContent = "⏹";
+
+    const melodies = {
+      "Romantik pianino": [261.63, 329.63, 392.0, 523.25, 493.88, 392.0],
+      "Klassik arfa": [293.66, 369.99, 440.0, 587.33, 440.0, 369.99],
+      "Milliy mayin kuy": [220.0, 261.63, 293.66, 329.63, 293.66, 261.63],
+    };
+    const notes = melodies[musicStyleSelect.value] || melodies["Romantik pianino"];
+    let idx = 0;
+
+    const playNote = () => {
+      if (!previewAudioCtx) return;
+      const osc = previewAudioCtx.createOscillator();
+      const gain = previewAudioCtx.createGain();
+      osc.type = musicStyleSelect.value === "Klassik arfa" ? "triangle" : "sine";
+      osc.frequency.value = notes[idx % notes.length];
+      idx++;
+      gain.gain.setValueAtTime(0.001, previewAudioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.08, previewAudioCtx.currentTime + 0.08);
+      gain.gain.exponentialRampToValueAtTime(0.001, previewAudioCtx.currentTime + 0.75);
+      osc.connect(gain);
+      gain.connect(previewAudioCtx.destination);
+      osc.start();
+      osc.stop(previewAudioCtx.currentTime + 0.8);
+    };
+
+    playNote();
+    previewTimer = setInterval(playNote, 650);
+  });
+
+  musicStyleSelect.addEventListener("change", () => {
+    if (previewTimer) stopMusicPreview();
+  });
+
+  // Tablar ("Yaratish" | "Taklifnomalarim")
+  function switchTab(tabName) {
+    tabCreateBtn.classList.toggle("active", tabName === "create");
+    tabMyBtn.classList.toggle("active", tabName === "my");
+
+    if (tabName === "my") {
+      formScreen.classList.add("hidden");
+      loadingScreen.classList.add("hidden");
+      resultScreen.classList.add("hidden");
+      stepperEl.classList.add("hidden");
+      myInvitesScreen.classList.remove("hidden");
+      loadMyInvitations();
+    } else {
+      myInvitesScreen.classList.add("hidden");
+      stepperEl.classList.remove("hidden");
+      formScreen.classList.remove("hidden");
+      showStep(state.step);
+    }
+  }
+
+  tabCreateBtn.addEventListener("click", () => switchTab("create"));
+  tabMyBtn.addEventListener("click", () => switchTab("my"));
+
+  function escapeHtml(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  async function loadMyInvitations() {
+    myInvitesList.innerHTML = `<div class="empty-state">⏳ ...</div>`;
+    try {
+      const res = await fetch(`/api/my-invitations/${telegramUserId}`);
+      const data = await res.json();
+      const items = data.invitations || [];
+
+      if (!items.length) {
+        myInvitesList.innerHTML = `<div class="empty-state">${escapeHtml(t().noInvites)}</div>`;
+        return;
+      }
+
+      myInvitesList.innerHTML = "";
+      items.forEach((inv) => {
+        const card = document.createElement("div");
+        card.className = "invite-item";
+        card.innerHTML = `
+          <div class="invite-item-head">
+            <div class="invite-item-title">${escapeHtml(inv.title_names)}</div>
+            <span class="invite-stat-pill">👥 ${inv.going_guests} (${inv.rsvp_total})</span>
+          </div>
+          <div class="invite-item-meta">${escapeHtml(inv.event_type)} • ${escapeHtml(inv.event_datetime.replace("T", " "))}<br/>📍 ${escapeHtml(inv.venue_name)}</div>
+          <div class="invite-item-actions">
+            <button type="button" class="sm-btn primary" data-act="view">👁</button>
+            <button type="button" class="sm-btn" data-act="share">📤</button>
+            <button type="button" class="sm-btn" data-act="rsvps">💬 (${inv.rsvp_total})</button>
+            <button type="button" class="sm-btn danger" data-act="del">🗑</button>
+          </div>
+          <div class="rsvp-drawer hidden"></div>
+        `;
+
+        card.querySelector('[data-act="view"]').addEventListener("click", () => {
+          if (tg?.openLink) tg.openLink(inv.url);
+          else window.open(inv.url, "_blank", "noopener,noreferrer");
+        });
+
+        card.querySelector('[data-act="share"]').addEventListener("click", () => {
+          const shareUrl = `https://t.me/share/url?url=${encodeURIComponent(inv.url)}&text=${encodeURIComponent(inv.title_names)}`;
+          if (tg?.openTelegramLink) tg.openTelegramLink(shareUrl);
+          else window.open(shareUrl, "_blank", "noopener,noreferrer");
+        });
+
+        const drawer = card.querySelector(".rsvp-drawer");
+        card.querySelector('[data-act="rsvps"]').addEventListener("click", () => {
+          drawer.classList.toggle("hidden");
+          if (!drawer.dataset.loaded) {
+            drawer.dataset.loaded = "1";
+            if (!inv.rsvps.length) {
+              drawer.innerHTML = `<div class="rsvp-row">${escapeHtml(t().rsvpEmpty)}</div>`;
+            } else {
+              drawer.innerHTML = inv.rsvps
+                .map((r) => {
+                  const icon = ["going", "boraman", "yes", "attending"].includes(String(r.status).toLowerCase()) ? "✅" : "❌";
+                  const msg = r.message ? `<br/><i>${escapeHtml(r.message)}</i>` : "";
+                  return `<div class="rsvp-row">${icon} <b>${escapeHtml(r.guest_name)}</b> (${r.guests_count})${msg}</div>`;
+                })
+                .join("");
+            }
+          }
+        });
+
+        card.querySelector('[data-act="del"]').addEventListener("click", async () => {
+          try {
+            const delRes = await fetch(`/api/invitations/${inv.id}?telegram_id=${telegramUserId}`, {
+              method: "DELETE",
+            });
+            if (delRes.ok) card.remove();
+          } catch {}
+        });
+
+        myInvitesList.appendChild(card);
+      });
+    } catch {
+      myInvitesList.innerHTML = `<div class="empty-state">${escapeHtml(t().errServer)}</div>`;
+    }
+  }
 
   applyLanguage();
 })();
